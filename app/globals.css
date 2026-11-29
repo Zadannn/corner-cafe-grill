@@ -1,33 +1,9 @@
 /* ==========================================================================
-   DESIGN TOKENS — change these per client. Everything below reads from them.
-   Corner Cafe & Grill: taken from their logo, dark menu boards, green DELI
-   sign, sage dining-room walls and checkered tablecloths.
+   NON-BRAND TOKENS — fonts, easing and textures. Brand colours live in
+   THEME (src/config/siteConfig.ts) and are injected on :root by app/layout.tsx.
    ========================================================================== */
 :root {
-  --ink: #141414;          /* chalkboard / logo black: text, boards, nav, footer */
-  --board: #1e1e1e;        /* elevated dark cards */
-  --board-line: #333333;
-  --ink-soft: #3b3530;     /* 11:1 on --bg */
-  --muted: #5c4a3e;        /* rustic wood: secondary text (8.4:1 on --bg) */
-  --bg: #faf9f6;           /* chalk / paper white */
-  --paper: #ffffff;
-  --kraft: #e7efe8;        /* dining-room sage tint for hero / headers */
-  --sand: #e7efe8;
-  --line: #d6d1c7;         /* wood-neutral borders */
-  --accent: #1f5e3b;       /* deli-sign green: CTAs (7.6:1 with white) */
-  --accent-hover: #17472c;
-  --accent-deep: #0d2b1a;  /* pressable button edge */
-  --gold: #6e8570;         /* sage: decoration only (not for small text) */
-  --gold-text: #5c4a3e;    /* wood for small-caps kickers */
-  --gold-soft: #e7efe8;    /* soft sage badges / alternating backgrounds */
-  --sage-light: #a9c2ab;   /* sage on dark surfaces (8.5:1 on --ink) */
-  --street: #1f5e3b;
-  --on-dark: #faf9f6;
-  --on-dark-soft: #cfcac2;
-  --radius: 12px;
-  --radius-sm: 8px;
-  --shadow: 0 1px 2px rgb(20 20 20 / 6%), 0 8px 24px -12px rgb(20 20 20 / 22%);
-  --shadow-lift: 0 2px 4px rgb(20 20 20 / 8%), 0 22px 40px -16px rgb(20 20 20 / 35%);
+  /* Brand colours, radius and shadows come from THEME in src/config/siteConfig.ts. */
   --font-body: var(--nf-inter), "Inter", system-ui, sans-serif;
   --font-display: var(--nf-display), "Oswald", "Arial Narrow", sans-serif;
   --font-sign: var(--nf-display), "Oswald", "Arial Narrow", sans-serif;
@@ -1006,7 +982,7 @@ a {
 .section-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 1rem 2rem;
   margin-bottom: 2rem;
@@ -2073,7 +2049,7 @@ a {
 .order-drawer-head {
   display: flex;
   justify-content: space-between;
-  align-items: start;
+  align-items: flex-start;
   gap: 1rem;
   margin-bottom: 1.4rem;
 }
@@ -2800,5 +2776,82 @@ a {
 
   .section-tight {
     padding: 2.2rem 0;
+  }
+}
+
+/* ---------- Template additions ---------- */
+.img-fallback {
+  width: 100%;
+  background: var(--checker);
+  opacity: 0.18;
+  border-radius: var(--radius-sm);
+}
+.board-diet {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+.board-diet abbr {
+  font: 700 0.68rem/1 var(--font-body);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--accent);
+}
+.menu-section[data-variant] .board-diet abbr {
+  color: var(--sage-light);
+}
+
+/* ---------- 30-second phone pitch: headline, CTAs and trust above the fold ---------- */
+@media (max-width: 480px) {
+  .concept-banner {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.75rem;
+  }
+  .hero {
+    padding: 1.1rem 0 1.25rem;
+  }
+  .hero-grid {
+    gap: 1.25rem;
+  }
+  .hero .hand-note,
+  .hero .lede {
+    display: none;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 9.4vw, 2.5rem);
+    max-width: none;
+  }
+  .hero-title-sub {
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin: 1rem 0 0.8rem;
+  }
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-photo {
+    margin: 0 0.25rem;
+    padding: 8px 8px 10px;
+  }
+  .hero-photo img,
+  .hero-photo .img-fallback {
+    aspect-ratio: 16 / 9;
+  }
+  .hero-stamp {
+    transform: scale(0.7);
+    transform-origin: top right;
+  }
+  .trust-section {
+    padding-top: 1rem;
   }
 }

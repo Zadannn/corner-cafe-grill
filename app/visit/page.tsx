@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { SafeImage } from "@/components/SafeImage";
+import { pages, visit } from "@/config/content";
 import { HoursTable } from "@/components/HoursTable";
 import { OpenStatus } from "@/components/OpenStatus";
 import { PageHeader } from "@/components/PageHeader";
@@ -17,16 +19,15 @@ import {
 } from "@/config/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Visit & Contact",
-  description:
-    "Corner Cafe & Grill, 1695 Amwell Road, Somerset, NJ 08873. Open Mon–Fri 6:30 AM–4 PM, Sat 7 AM–3 PM. Call (732) 873-3799. Free parking.",
+  title: pages.visit.metaTitle,
+  description: pages.visit.metaDescription,
   alternates: { canonical: "/visit/" },
 };
 
 export default function VisitPage() {
   return (
     <>
-      <PageHeader eyebrow="Visit & contact" title="Come see us on Amwell Road." lede={`${ADDRESS.area}. Free parking out front.`}>
+      <PageHeader eyebrow={pages.visit.eyebrow} title={pages.visit.title} lede={pages.visit.lede}>
         <OpenStatus />
       </PageHeader>
       <section className="section section-tight">
@@ -58,14 +59,8 @@ export default function VisitPage() {
             <HoursTable />
             <p className="fine-print">{HOURS_NOTE}</p>
             <figure className="framed-photo visit-photo">
-              <img
-                src={IMAGES.storefront.src}
-                alt={IMAGES.storefront.alt}
-                width={IMAGES.storefront.width}
-                height={IMAGES.storefront.height}
-                loading="lazy"
-              />
-              <figcaption>Look for the green DELI sign.</figcaption>
+              <SafeImage image={IMAGES.storefront} />
+              <figcaption>{visit.photoCaption}</figcaption>
             </figure>
             <h2 className="h3">Good to know</h2>
             <ul className="amenity-list">

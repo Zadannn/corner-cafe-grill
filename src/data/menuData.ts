@@ -12,6 +12,18 @@ export type MenuItem = {
   price?: number;
   fromPrice?: boolean;
   tag?: string;
+  /** Verified dietary labels only (shown as chips, searchable). */
+  dietary?: DietaryTag[];
+};
+
+export type DietaryTag = "V" | "VG" | "GF" | "DF" | "H" | "SPICY";
+export const DIETARY_LABELS: Record<DietaryTag, string> = {
+  V: "Vegetarian",
+  VG: "Vegan",
+  GF: "Gluten-free",
+  DF: "Dairy-free",
+  H: "Halal",
+  SPICY: "Spicy",
 };
 
 export type MenuCategory = {

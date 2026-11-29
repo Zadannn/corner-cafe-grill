@@ -57,6 +57,9 @@ export const cateringAddOns: CateringAddOn[] = [
   { id: "drinks", name: "Drinks (juice, soda, water)", short: "Drinks", perPerson: [1.5, 2.5] },
 ];
 
+/** Package pre-selected when the estimator opens (id from cateringPackages). */
+export const DEFAULT_PACKAGE_ID = "sandwich-trays";
+
 export const GUESTS = { min: 10, max: 150, step: 5, initial: 25 } as const;
 
 /** Lead time in days before an event date can be picked. */

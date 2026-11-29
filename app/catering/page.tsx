@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { SafeImage } from "@/components/SafeImage";
+import { pages } from "@/config/content";
 import { CateringEstimator } from "@/components/CateringEstimator";
 import { PageHeader } from "@/components/PageHeader";
 import { IMAGES, ORDER, PHONE_DISPLAY, PHONE_TEL } from "@/config/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Corporate Catering",
-  description:
-    "Office breakfast and lunch catering in Somerset & Franklin Township, NJ. Sandwich trays, party subs, breakfast platters and hot lunch for 10–150 guests. Get an instant estimate.",
+  title: pages.catering.metaTitle,
+  description: pages.catering.metaDescription,
   alternates: { canonical: "/catering/" },
 };
 
@@ -14,9 +15,9 @@ export default function CateringPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Catering"
-        title="Office breakfasts & lunches, handled."
-        lede="From a 10-person team meeting to a 150-person company lunch. Build your order below for an instant estimate, then call us to confirm."
+        eyebrow={pages.catering.eyebrow}
+        title={pages.catering.title}
+        lede={pages.catering.lede}
       >
         <a className="btn btn-accent" href={PHONE_TEL}>
           Call {PHONE_DISPLAY}
@@ -33,7 +34,7 @@ export default function CateringPage() {
       <section className="section">
         <div className="wrap split">
           <figure className="framed-photo">
-            <img src={IMAGES.catering.src} alt={IMAGES.catering.alt} width={976} height={549} loading="lazy" />
+            <SafeImage image={IMAGES.catering} />
           </figure>
           <div>
             <p className="eyebrow">Good to know</p>

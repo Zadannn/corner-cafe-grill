@@ -1,8 +1,7 @@
 /**
  * BUSINESS CONFIG — every client-specific fact lives here.
  * To reuse this codebase for another restaurant, rewrite this file,
- * src/data/menuData.ts and src/data/cateringData.ts, then adjust the colour tokens at the
- * top of app/globals.css. Components read only from these files.
+ * src/data/menuData.ts and src/data/cateringData.ts, then the THEME block below. Components read only from these files.
  *
  * Source: "Corner Cafe Grill - Website Research Dossier" + master build prompt
  * (Google Drive, November 2026).
@@ -39,6 +38,7 @@ export const ADDRESS_ONE_LINE = `${ADDRESS.street}, ${ADDRESS.locality}, ${ADDRE
 export const PHONE_DISPLAY = "(732) 873-3799";
 export const PHONE_TEL = "tel:+17328733799";
 export const PHONE_E164 = "+1-732-873-3799";
+export const PHONE_SMS = "sms:+17328733799";
 /** No public email yet — ask the owner before launch. */
 export const EMAIL: string | null = null;
 
@@ -90,6 +90,7 @@ export const SOCIAL: { label: string; url: string | null; handle: string }[] = [
   { label: "TikTok", url: null, handle: "@CornerDeli" },
 ];
 
+/** The first entry feeds the JSON-LD aggregateRating; its detail must contain the review count. */
 export const RATINGS = [
   { source: "Google", score: "4.6", detail: "344 reviews", url: MAPS_URL },
   { source: "DoorDash", score: "4.6", detail: "500+ ratings", url: ORDER.secondary.url },
@@ -200,6 +201,49 @@ export const nav = [
   { href: "/visit/", label: "Visit" },
 ] as const;
 
+
+/**
+ * THEME — brand colours, radius and shadows, written onto :root as CSS variables
+ * by app/layout.tsx. Swap these values per client; every component reads them.
+ * Fonts are loaded in app/layout.tsx (next/font needs static file paths).
+ */
+export const THEME = {
+  "ink": "#141414", // chalkboard / logo black: text, boards, nav, footer
+  "board": "#1e1e1e", // elevated dark cards
+  "board-line": "#333333",
+  "ink-soft": "#3b3530", // 11:1 on --bg
+  "muted": "#5c4a3e", // rustic wood: secondary text (8.4:1 on --bg)
+  "bg": "#faf9f6", // chalk / paper white
+  "paper": "#ffffff",
+  "kraft": "#e7efe8", // dining-room sage tint for hero / headers
+  "sand": "#e7efe8",
+  "line": "#d6d1c7", // wood-neutral borders
+  "accent": "#1f5e3b", // deli-sign green: CTAs (7.6:1 with white)
+  "accent-hover": "#17472c",
+  "accent-deep": "#0d2b1a", // pressable button edge
+  "gold": "#6e8570", // sage: decoration only (not for small text)
+  "gold-text": "#5c4a3e", // wood for small-caps kickers
+  "gold-soft": "#e7efe8", // soft sage badges / alternating backgrounds
+  "sage-light": "#a9c2ab", // sage on dark surfaces (8.5:1 on --ink)
+  "street": "#1f5e3b",
+  "on-dark": "#faf9f6",
+  "on-dark-soft": "#cfcac2",
+  "radius": "12px",
+  "radius-sm": "8px",
+  "shadow": "0 1px 2px rgb(20 20 20 / 6%), 0 8px 24px -12px rgb(20 20 20 / 22%)",
+  "shadow-lift": "0 2px 4px rgb(20 20 20 / 8%), 0 22px 40px -16px rgb(20 20 20 / 35%)",
+} as const;
+/** Browser UI colour on mobile (address bar). */
+export const THEME_COLOR = THEME.ink;
+
+export const SCHEMA = {
+  description:
+    "Family-owned breakfast and lunch deli in Somerset, NJ, with specialty sandwiches named after Franklin Township roads and neighborhoods.",
+  priceRange: "$",
+  servesCuisine: ["Breakfast", "Deli", "Sandwiches", "American"],
+  acceptsReservations: false,
+};
+
 function toSchemaDay(day: number) {
   return ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][day];
 }
@@ -208,16 +252,15 @@ export const restaurantJsonLd = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
   name: RESTAURANT_NAME,
-  description:
-    "Family-owned breakfast and lunch deli in Somerset, NJ, with specialty sandwiches named after Franklin Township roads and neighborhoods.",
+  description: SCHEMA.description,
   url: SITE_URL,
   image: IMAGES.storefront.src,
   logo: IMAGES.logo.src,
   telephone: PHONE_E164,
-  priceRange: "$",
-  servesCuisine: ["Breakfast", "Deli", "Sandwiches", "American"],
+  priceRange: SCHEMA.priceRange,
+  servesCuisine: SCHEMA.servesCuisine,
   hasMenu: `${SITE_URL}/menu/`,
-  acceptsReservations: false,
+  acceptsReservations: SCHEMA.acceptsReservations,
   address: {
     "@type": "PostalAddress",
     streetAddress: ADDRESS.street,
@@ -234,13 +277,15 @@ export const restaurantJsonLd = {
   })),
   aggregateRating: {
     "@type": "AggregateRating",
-    ratingValue: "4.6",
-    reviewCount: "344",
+    ratingValue: RATINGS[0].score,
+    reviewCount: RATINGS[0].detail.replace(/\D/g, ""),
     bestRating: "5",
   },
-  potentialAction: {
+  potentialAction: [ORDER.primary, ORDER.secondary].map((o) => ({
     "@type": "OrderAction",
-    target: ORDER.primary.url,
-  },
-  sameAs: SOCIAL.filter((s) => s.url).map((s) => s.url),
+    name: `Order on ${o.name}`,
+    target: { "@type": "EntryPoint", urlTemplate: o.url, actionPlatform: ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"] },
+    deliveryMethod: ["http://purl.org/goodrelations/v1#DeliveryModePickUp", "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"],
+  })),
+  sameAs: [...SOCIAL.filter((s) => s.url).map((s) => s.url), ORDER.secondary.url],
 };
