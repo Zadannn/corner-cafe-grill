@@ -1,0 +1,211 @@
+/**
+ * BUSINESS CONFIG — every client-specific fact lives here.
+ * To reuse this codebase for another restaurant, rewrite this file,
+ * data/menu.ts and data/catering.ts, then adjust the colour tokens at the
+ * top of app/globals.css. Components read only from these files.
+ *
+ * Source: "Corner Cafe Grill - Website Research Dossier" + master build prompt
+ * (Google Drive, November 2026).
+ */
+
+/**
+ * CONCEPT_MODE = true while this is a pitch the owner has not approved:
+ * shows a "concept preview" banner, sets noindex and blocks crawlers.
+ * Flip to false only once the owner signs off and the site goes on their domain.
+ */
+export const CONCEPT_MODE = true;
+export const AGENCY_NAME = "Northstar";
+
+export const RESTAURANT_NAME = "Corner Cafe & Grill";
+export const SHORT_NAME = "Corner Cafe";
+export const TAGLINE = "Breakfast & Lunch Deli · Somerset, NJ";
+export const SITE_URL = "https://www.cornercafegrill.com";
+
+export const ADDRESS = {
+  street: "1695 Amwell Road",
+  locality: "Somerset",
+  region: "NJ",
+  postalCode: "08873",
+  country: "US",
+  area: "Franklin Township, Somerset County",
+} as const;
+export const ADDRESS_LINES = [ADDRESS.street, `${ADDRESS.locality}, ${ADDRESS.region} ${ADDRESS.postalCode}`] as const;
+export const ADDRESS_ONE_LINE = `${ADDRESS.street}, ${ADDRESS.locality}, ${ADDRESS.region} ${ADDRESS.postalCode}`;
+
+export const PHONE_DISPLAY = "(732) 873-3799";
+export const PHONE_TEL = "tel:+17328733799";
+export const PHONE_E164 = "+1-732-873-3799";
+/** No public email yet — ask the owner before launch. */
+export const EMAIL: string | null = null;
+
+export const TIME_ZONE = "America/New_York";
+
+/** day: 0 = Sunday … 6 = Saturday. open/close in 24h "HH:MM". null = closed. */
+export const HOURS: { day: number; label: string; open: string | null; close: string | null }[] = [
+  { day: 1, label: "Monday", open: "06:30", close: "16:00" },
+  { day: 2, label: "Tuesday", open: "06:30", close: "16:00" },
+  { day: 3, label: "Wednesday", open: "06:30", close: "16:00" },
+  { day: 4, label: "Thursday", open: "06:30", close: "16:00" },
+  { day: 5, label: "Friday", open: "06:30", close: "16:00" },
+  { day: 6, label: "Saturday", open: "07:00", close: "15:00" },
+  { day: 0, label: "Sunday", open: null, close: null },
+];
+/** Shown under hours. Birdeye lists a 3 PM weekday close; confirm with the owner. */
+export const HOURS_NOTE = "Hours can change on holidays. Call ahead for big orders.";
+
+export const ORDER = {
+  /** Primary: lowest commission for the restaurant. */
+  primary: {
+    name: "ChowNow",
+    url: "https://www.chownow.com/order/27017/locations/40002",
+    pitch: "Pickup or delivery straight from our kitchen. Ordering here costs us the least in fees.",
+  },
+  secondary: {
+    name: "DoorDash",
+    url: "https://www.doordash.com/store/corner-cafe-&-grill-franklin-township-29699081/",
+    pitch: "Prefer DoorDash? We're there too, rated 4.6★ by 500+ customers.",
+  },
+  catering: {
+    name: "ezCater",
+    url: "https://www.ezcater.com/catering/cuisine/nj/somerset-county/sandwiches",
+  },
+} as const;
+
+export const MAPS_URL = "https://www.google.com/maps/place/?q=place_id:ChIJM4GoERXBw4kR1Ag5eWsuUP4";
+export const MAPS_DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+  `${RESTAURANT_NAME}, ${ADDRESS_ONE_LINE}`,
+)}`;
+export const MAPS_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(
+  `${RESTAURANT_NAME} ${ADDRESS_ONE_LINE}`,
+)}&z=16&output=embed`;
+
+export const SOCIAL: { label: string; url: string | null; handle: string }[] = [
+  { label: "Facebook", url: "https://www.facebook.com/cornercafegrill", handle: "cornercafegrill" },
+  { label: "TikTok", url: "https://www.tiktok.com/@cornerdeli", handle: "@CornerDeli" },
+  // Instagram handle not public yet; set url once the owner confirms it.
+  { label: "Instagram", url: null, handle: "Coming soon" },
+];
+
+export const RATINGS = [
+  { source: "Google", score: "4.6", detail: "344 reviews", url: MAPS_URL },
+  { source: "DoorDash", score: "4.6", detail: "500+ ratings", url: ORDER.secondary.url },
+  { source: "ezCater", score: "5.0", detail: "Catering", url: ORDER.catering.url },
+] as const;
+
+export const ACCOLADE = {
+  title: "#12 Best Pork Roll Sandwich in New Jersey",
+  source: "OnlyInYourState, via Bridgewater Patch",
+  url: "https://patch.com/new-jersey/bridgewater/bridgewater-deli-serves-one-best-pork-roll-sandwiches-0",
+};
+
+export const TESTIMONIAL = {
+  quote:
+    "Just had the best experience here with a super sweet kid named Chris when I ordered breakfast to go — the vibes were nice, the price was right and the food was delicious!",
+  source: "Google review, March 2026",
+};
+
+export const COMMUNITY = [
+  {
+    title: "D&R Canal parkrun",
+    text: "Our Saturday post-run breakfast spot for the Delaware & Raritan Canal parkrun crew.",
+    url: "https://www.parkrun.us/delawareandraritancanal/news/2018/08/",
+  },
+  {
+    title: "FLAG of Somerset",
+    text: "We helped feed frontline workers alongside FLAG of Somerset.",
+    url: "https://flagofsomerset.godaddysites.com/restaurants-%26-sponsors",
+  },
+  {
+    title: "Franklin Township Restaurant Week",
+    text: "A proud participant in Franklin Township Restaurant Week.",
+    url: "https://www.franklintwpnj.org/departments/special-projects/restaurant-week/participating-restaurants",
+  },
+] as const;
+
+export const AMENITIES = [
+  "Dine-in",
+  "Takeout & pickup",
+  "Delivery",
+  "Catering",
+  "Free parking lot",
+  "Street parking",
+  "Wheelchair-accessible entrance, parking & restroom",
+  "Cards & tap-to-pay",
+] as const;
+
+/**
+ * Remote photos from the brief. Hot-linked because the hosts are blocked from the
+ * build container; download them into /public/images before launch and switch
+ * these to local paths. Photos need the owner's OK before going public.
+ */
+export const IMAGES = {
+  hero: {
+    src: "https://menuimages.chownowcdn.com/image-resizing?image=02926b7f-0805-4ad0-b46f-f80c91079072.jpg&left=0&top=43&right=0&bottom=13&width=800&quality=85&fit=contain&format=webp",
+    alt: "A Corner Cafe & Grill sandwich, fresh off the grill.",
+  },
+  cover: {
+    src: "https://img.cdn4dd.com/cdn-cgi/image/fit=contain,width=1200,height=672,format=auto/https://doordash-static.s3.amazonaws.com/media/restaurant/cover_square/e78a1907-6ddf-4b4f-a4b5-b6841eb21b2c.jpg",
+    alt: "Breakfast and lunch favorites from Corner Cafe & Grill.",
+  },
+  storefront: {
+    src: "https://static.where-e.com/United_States/New_Jersey/Somerset_County/Corner-Cafe-Grill_4e7e1659389c00cb8c3a0972092aaf22.jpg",
+    alt: "Corner Cafe & Grill on Amwell Road in Somerset.",
+  },
+  catering: {
+    src: "https://static.wixstatic.com/media/2c8013_b86c814e807d44b9bc2e703352639b23~mv2.jpg/v1/fit/w_976,h_549,q_90,enc_avif,quality_auto/2c8013_b86c814e807d44b9bc2e703352639b23~mv2.jpg",
+    alt: "A Corner Cafe & Grill catering spread of sandwich platters.",
+  },
+} as const;
+
+export const nav = [
+  { href: "/", label: "Home" },
+  { href: "/menu/", label: "Menu" },
+  { href: "/catering/", label: "Catering" },
+  { href: "/story/", label: "Our Story" },
+  { href: "/order/", label: "Order Online" },
+  { href: "/visit/", label: "Visit" },
+] as const;
+
+function toSchemaDay(day: number) {
+  return ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][day];
+}
+
+export const restaurantJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  name: RESTAURANT_NAME,
+  description:
+    "Family-owned breakfast and lunch deli in Somerset, NJ, with specialty sandwiches named after Franklin Township roads and neighborhoods.",
+  url: SITE_URL,
+  image: IMAGES.cover.src,
+  telephone: PHONE_E164,
+  priceRange: "$",
+  servesCuisine: ["Breakfast", "Deli", "Sandwiches", "American"],
+  hasMenu: `${SITE_URL}/menu/`,
+  acceptsReservations: false,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: ADDRESS.street,
+    addressLocality: ADDRESS.locality,
+    addressRegion: ADDRESS.region,
+    postalCode: ADDRESS.postalCode,
+    addressCountry: ADDRESS.country,
+  },
+  openingHoursSpecification: HOURS.filter((h) => h.open).map((h) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: toSchemaDay(h.day),
+    opens: h.open,
+    closes: h.close,
+  })),
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.6",
+    reviewCount: "344",
+    bestRating: "5",
+  },
+  potentialAction: {
+    "@type": "OrderAction",
+    target: ORDER.primary.url,
+  },
+  sameAs: SOCIAL.filter((s) => s.url).map((s) => s.url),
+};

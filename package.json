@@ -1,0 +1,27 @@
+{
+  "name": "corner-cafe-grill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Corner Cafe & Grill (Somerset, NJ) website. Next.js static export built on the Northstar restaurant template.",
+  "engines": {
+    "node": "^20.3.0 || >=22.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "next": "15.5.29",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "@fontsource-variable/fraunces": "5.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.17.30",
+    "@types/react": "19.1.1",
+    "@types/react-dom": "19.1.1",
+    "typescript": "5.9.3"
+  }
+}
