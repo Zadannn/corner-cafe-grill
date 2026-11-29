@@ -2,7 +2,7 @@
  * CATERING DATA powering the quote estimator.
  *
  * The restaurant publishes no catering prices. These per-person ranges are
- * planning estimates built from the verified menu prices in data/menu.ts
+ * planning estimates built from the verified menu prices in src/data/menuData.ts
  * (e.g. Local Somerset sandwiches $8.00–$9.00, breakfast sandwiches
  * $4.00–$6.75, salads $7.00–$11.50) plus a side. They are shown to visitors
  * as an estimate only. CONFIRM WITH THE OWNER before launch and edit here.
@@ -56,6 +56,9 @@ export const cateringAddOns: CateringAddOn[] = [
   { id: "fries", name: "Fries, tater tots or corn nuggets", short: "Fries & tots", perPerson: [2, 3] },
   { id: "drinks", name: "Drinks (juice, soda, water)", short: "Drinks", perPerson: [1.5, 2.5] },
 ];
+
+/** Package pre-selected when the estimator opens (id from cateringPackages). */
+export const DEFAULT_PACKAGE_ID = "sandwich-trays";
 
 export const GUESTS = { min: 10, max: 150, step: 5, initial: 25 } as const;
 

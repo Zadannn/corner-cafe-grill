@@ -1,4 +1,4 @@
-import { ORDER, PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
+import { ORDER, PHONE_DISPLAY, PHONE_TEL } from "@/config/siteConfig";
 
 /** ChowNow first, DoorDash second, phone third. Used by the drawer and /order/. */
 export function OrderOptions({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {

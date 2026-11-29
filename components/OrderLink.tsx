@@ -1,4 +1,4 @@
-import { ORDER } from "@/data/site";
+import { ORDER } from "@/config/siteConfig";
 import type { ReactNode } from "react";
 
 /** Direct link to the primary (lowest-commission) ordering platform. */

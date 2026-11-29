@@ -1,5 +1,5 @@
 import { OrderButton } from "@/components/OrderButton";
-import { PHONE_TEL } from "@/data/site";
+import { PHONE_TEL } from "@/config/siteConfig";
 
 export function MobileActionBar() {
   return (

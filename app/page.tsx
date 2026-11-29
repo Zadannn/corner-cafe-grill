@@ -1,3 +1,4 @@
+import { SafeImage } from "@/components/SafeImage";
 import Link from "next/link";
 import { HeartLine } from "@/components/HeartLine";
 import { HoursTable } from "@/components/HoursTable";
@@ -8,10 +9,11 @@ import { RatingStrip } from "@/components/RatingStrip";
 import { Reveal } from "@/components/Reveal";
 import { Stamp } from "@/components/Stamp";
 import { StreetSign } from "@/components/StreetSign";
-import { cateringAddOns, cateringPackages } from "@/data/catering";
-import { cateringTeaser, counter, hero, stamp, streetSeries, ticker, visit, warningSeries } from "@/data/home";
-import { formatPrice, menu, menuItemCount } from "@/data/menu";
+import { cateringAddOns, cateringPackages } from "@/data/cateringData";
+import { cateringTeaser, counter, hero, stamp, streetSeries, ticker, visit, warningSeries } from "@/config/content";
+import { formatPrice, menu, menuItemCount } from "@/data/menuData";
 import {
+  ORDER,
   ADDRESS_LINES,
   IMAGES,
   MAPS_DIRECTIONS,
@@ -20,11 +22,11 @@ import {
   PHONE_TEL,
   RESTAURANT_NAME,
   TESTIMONIAL,
-} from "@/data/site";
+} from "@/config/siteConfig";
 
 function cat(id: string) {
   const found = menu.find((c) => c.id === id);
-  if (!found) throw new Error(`data/home.ts references unknown menu category "${id}"`);
+  if (!found) throw new Error(`src/config/content.ts references unknown menu category "${id}"`);
   return found;
 }
 
@@ -91,7 +93,7 @@ export default function HomePage() {
               {hero.lede}
             </p>
             <div className="hero-actions stagger" style={{ ["--i" as string]: 3 }}>
-              <OrderButton className="btn btn-accent btn-lg">Order Pickup</OrderButton>
+              <OrderButton className="btn btn-accent btn-lg">Order Pickup ({ORDER.primary.name})</OrderButton>
               <a className="btn btn-line btn-lg" href={PHONE_TEL}>
                 Call {PHONE_DISPLAY}
               </a>
@@ -106,25 +108,19 @@ export default function HomePage() {
           <figure className="hero-photo stagger" style={{ ["--i" as string]: 2 }}>
             <span className="tape tape-left" aria-hidden="true" />
             <span className="tape tape-right" aria-hidden="true" />
-            <img
-              src={IMAGES.storefront.src}
-              alt={IMAGES.storefront.alt}
-              width={IMAGES.storefront.width}
-              height={IMAGES.storefront.height}
-              fetchPriority="high"
-            />
+            <SafeImage image={IMAGES.storefront} priority />
             {stamp ? <Stamp className="hero-stamp" center={stamp.center} ring={stamp.ring} /> : null}
           </figure>
         </div>
       </section>
 
-      <Marquee items={ticker} />
-
-      <section className="section section-tight">
+      <section className="section section-tight trust-section">
         <div className="wrap">
           <RatingStrip />
         </div>
       </section>
+
+      <Marquee items={ticker} />
 
       {/* ---------- At the counter ---------- */}
       <Reveal>

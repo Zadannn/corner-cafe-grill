@@ -1,4 +1,4 @@
-import { ACCOLADE, RATINGS } from "@/data/site";
+import { ACCOLADE, RATINGS } from "@/config/siteConfig";
 
 export function RatingStrip() {
   return (

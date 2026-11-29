@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ORDER } from "@/data/site";
+import { ORDER } from "@/config/siteConfig";
 
 export const OPEN_ORDER_EVENT = "open-order-drawer";
 

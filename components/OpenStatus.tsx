@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { statusLabels } from "@/config/content";
 import { getOpenStatus, type OpenStatus as Status } from "@/lib/hours";
 
 /** Live open/closed pill in the restaurant's time zone. Renders nothing until hydrated. */
@@ -19,11 +20,11 @@ export function OpenStatus({ className = "" }: { className?: string }) {
       <span className="status-dot" aria-hidden="true" />
       {status ? (
         <>
-          <strong>{status.open ? "Now serving" : status.label}</strong>
+          <strong>{status.open ? statusLabels.open : status.label}</strong>
           {status.detail ? <span> · {status.open && status.label === "Closing soon" ? `closing soon, ${status.detail}` : status.detail}</span> : null}
         </>
       ) : (
-        <span>Checking hours…</span>
+        <span>{statusLabels.pending}</span>
       )}
     </span>
   );

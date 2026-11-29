@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { formatPrice, type MenuCategory } from "@/data/menu";
-import { ORDER } from "@/data/site";
+import { formatPrice, type MenuCategory, DIETARY_LABELS } from "@/data/menuData";
+import { ORDER } from "@/config/siteConfig";
 import { StreetSign } from "@/components/StreetSign";
 
-import { menuSearchPlaceholder, menuVariants as VARIANT } from "@/data/home";
+import { menuSearchPlaceholder, menuVariants as VARIANT, streetSeries, warningSeries } from "@/config/content";
 
 /**
  * Crawlable HTML menu: every item is in the server-rendered markup.
@@ -24,7 +24,7 @@ export function MenuBrowser({ categories }: { categories: MenuCategory[] }) {
       .map((category) => ({
         ...category,
         items: category.items.filter((item) =>
-          `${category.name} ${item.name} ${item.description ?? ""} ${item.tag ?? ""}`.toLowerCase().includes(needle),
+          `${category.name} ${item.name} ${item.description ?? ""} ${item.tag ?? ""} ${(item.dietary ?? []).map((d) => DIETARY_LABELS[d]).join(" ")}`.toLowerCase().includes(needle),
         ),
       }))
       .filter((category) => category.items.length > 0);
@@ -122,10 +122,10 @@ export function MenuBrowser({ categories }: { categories: MenuCategory[] }) {
                 <div>
                   {VARIANT[category.id] === "warning" ? (
                     <p className="warning-label is-small">
-                      <span aria-hidden="true">⚠</span> Not for the faint of heart
+                      <span aria-hidden="true">⚠</span> {warningSeries?.menuLabel}
                     </p>
                   ) : null}
-                  {VARIANT[category.id] === "street" ? <p className="eyebrow">Named for Franklin Township</p> : null}
+                  {VARIANT[category.id] === "street" ? <p className="eyebrow">{streetSeries?.menuLabel}</p> : null}
                   <h2 id={`${category.id}-h`}>{category.name}</h2>
                   {category.note ? <p>{category.note}</p> : null}
                 </div>
@@ -144,7 +144,18 @@ export function MenuBrowser({ categories }: { categories: MenuCategory[] }) {
                             <StreetSign name={item.name} small />
                           </h3>
                         ) : (
-                          <h3>{item.name}</h3>
+                          <h3>
+                            {item.name}
+                            {item.dietary?.length ? (
+                              <span className="board-diet">
+                                {item.dietary.map((d) => (
+                                  <abbr key={d} title={DIETARY_LABELS[d]}>
+                                    {d}
+                                  </abbr>
+                                ))}
+                              </span>
+                            ) : null}
+                          </h3>
                         )}
                         <span className="leader" aria-hidden="true" />
                         {price ? (

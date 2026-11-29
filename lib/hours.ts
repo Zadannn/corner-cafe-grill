@@ -1,4 +1,4 @@
-import { HOURS, TIME_ZONE } from "@/data/site";
+import { HOURS, TIME_ZONE } from "@/config/siteConfig";
 
 /** Current weekday (0–6) and minutes after midnight in the restaurant's time zone. */
 export function nowInZone(date = new Date()) {

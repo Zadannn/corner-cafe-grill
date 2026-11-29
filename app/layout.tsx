@@ -4,7 +4,8 @@ import { MobileActionBar } from "@/components/MobileActionBar";
 import { OrderDrawer } from "@/components/OrderDrawer";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { AGENCY_NAME, CONCEPT_MODE, IMAGES, RESTAURANT_NAME, restaurantJsonLd, SITE_URL } from "@/data/site";
+import { AGENCY_NAME, CONCEPT_MODE, THEME, THEME_COLOR, IMAGES, RESTAURANT_NAME, restaurantJsonLd, SITE_URL } from "@/config/siteConfig";
+import { pages } from "@/config/content";
 import "./globals.css";
 
 const inter = localFont({
@@ -39,9 +40,8 @@ const courier = localFont({
   display: "swap",
 });
 
-const title = `${RESTAURANT_NAME} | Breakfast & Lunch Deli in Somerset, NJ`;
-const description =
-  "Family-owned breakfast & lunch deli on Amwell Road in Somerset, NJ. Taylor pork roll, Best Subs in Jersey, Local Somerset sandwiches and corporate catering. Order pickup on ChowNow.";
+const title = pages.home.metaTitle;
+const description = pages.home.metaDescription;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -53,11 +53,18 @@ export const metadata: Metadata = {
   openGraph: { title, description, type: "website", locale: "en_US", siteName: RESTAURANT_NAME, images: [IMAGES.storefront.src] },
 };
 
-export const viewport: Viewport = { themeColor: "#141414" };
+export const viewport: Viewport = { themeColor: THEME_COLOR };
+
+const themeCss = `:root{${Object.entries(THEME)
+  .map(([k, v]) => `--${k}:${v}`)
+  .join(";")}}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${oswald.variable} ${pacifico.variable} ${courier.variable}`}>
+      <head>
+        <style id="theme" dangerouslySetInnerHTML={{ __html: themeCss }} />
+      </head>
       <body>
         <a className="skip-link" href="#content">
           Skip to content

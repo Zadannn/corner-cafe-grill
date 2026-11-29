@@ -5,11 +5,12 @@ import {
   CATERING_LEAD_DAYS,
   cateringAddOns,
   cateringPackages,
+  DEFAULT_PACKAGE_ID,
   DELIVERY_NOTE,
   ESTIMATE_DISCLAIMER,
   GUESTS,
-} from "@/data/catering";
-import { EMAIL, PHONE_DISPLAY, PHONE_TEL, RESTAURANT_NAME } from "@/data/site";
+} from "@/data/cateringData";
+import { EMAIL, PHONE_DISPLAY, PHONE_SMS, PHONE_TEL, RESTAURANT_NAME } from "@/config/siteConfig";
 
 const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
@@ -21,7 +22,7 @@ function minDate() {
 
 export function CateringEstimator() {
   const [guests, setGuests] = useState<number>(GUESTS.initial);
-  const [packages, setPackages] = useState<string[]>(["sandwich-trays"]);
+  const [packages, setPackages] = useState<string[]>(DEFAULT_PACKAGE_ID ? [DEFAULT_PACKAGE_ID] : []);
   const [addOns, setAddOns] = useState<string[]>([]);
   const [date, setDate] = useState("");
   const [mode, setMode] = useState<"pickup" | "delivery">("pickup");
@@ -209,11 +210,14 @@ export function CateringEstimator() {
               Email this quote
             </a>
           ) : null}
+          <a className="btn btn-line" href={`${PHONE_SMS}?&body=${encodeURIComponent(summary)}`}>
+            Text this quote
+          </a>
           <button type="button" className="btn btn-line" onClick={copy}>
             {copied ? "Copied ✓" : "Copy summary"}
           </button>
         </div>
-        <p className="fine-print">{ESTIMATE_DISCLAIMER} Nothing is sent until you call or email us.</p>
+        <p className="fine-print">{ESTIMATE_DISCLAIMER} Nothing is sent until you call, text or email us.</p>
       </aside>
     </div>
   );

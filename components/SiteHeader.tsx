@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { OpenStatus } from "@/components/OpenStatus";
 import { OrderButton } from "@/components/OrderButton";
 import { Logo } from "@/components/Logo";
-import { nav, PHONE_DISPLAY, PHONE_TEL, RESTAURANT_NAME, SOCIAL, TAGLINE } from "@/data/site";
+import { nav, PHONE_DISPLAY, PHONE_TEL, RESTAURANT_NAME, SOCIAL, TAGLINE } from "@/config/siteConfig";
 
 function current(pathname: string, href: string) {
   const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
