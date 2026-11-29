@@ -14,7 +14,7 @@ import {
   PHONE_DISPLAY,
   PHONE_TEL,
   RESTAURANT_NAME,
-} from "@/data/site";
+} from "@/config/siteConfig";
 
 export const metadata: Metadata = {
   title: "Visit & Contact",

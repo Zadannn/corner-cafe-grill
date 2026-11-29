@@ -8,9 +8,9 @@ import { RatingStrip } from "@/components/RatingStrip";
 import { Reveal } from "@/components/Reveal";
 import { Stamp } from "@/components/Stamp";
 import { StreetSign } from "@/components/StreetSign";
-import { cateringAddOns, cateringPackages } from "@/data/catering";
-import { cateringTeaser, counter, hero, stamp, streetSeries, ticker, visit, warningSeries } from "@/data/home";
-import { formatPrice, menu, menuItemCount } from "@/data/menu";
+import { cateringAddOns, cateringPackages } from "@/data/cateringData";
+import { cateringTeaser, counter, hero, stamp, streetSeries, ticker, visit, warningSeries } from "@/config/content";
+import { formatPrice, menu, menuItemCount } from "@/data/menuData";
 import {
   ADDRESS_LINES,
   IMAGES,
@@ -20,7 +20,7 @@ import {
   PHONE_TEL,
   RESTAURANT_NAME,
   TESTIMONIAL,
-} from "@/data/site";
+} from "@/config/siteConfig";
 
 function cat(id: string) {
   const found = menu.find((c) => c.id === id);

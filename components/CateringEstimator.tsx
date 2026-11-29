@@ -8,8 +8,8 @@ import {
   DELIVERY_NOTE,
   ESTIMATE_DISCLAIMER,
   GUESTS,
-} from "@/data/catering";
-import { EMAIL, PHONE_DISPLAY, PHONE_TEL, RESTAURANT_NAME } from "@/data/site";
+} from "@/data/cateringData";
+import { EMAIL, PHONE_DISPLAY, PHONE_TEL, RESTAURANT_NAME } from "@/config/siteConfig";
 
 const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 

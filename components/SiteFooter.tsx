@@ -13,7 +13,7 @@ import {
   PHONE_TEL,
   RESTAURANT_NAME,
   SOCIAL,
-} from "@/data/site";
+} from "@/config/siteConfig";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();

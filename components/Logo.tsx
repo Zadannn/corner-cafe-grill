@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { IMAGES, LOGO_CROP, WORDMARK } from "@/data/site";
+import { IMAGES, LOGO_CROP, WORDMARK } from "@/config/siteConfig";
 
 /** Shave a hair off the crop so sub-pixel rounding never reveals the line below it. */
 const CROP = LOGO_CROP - 0.006;

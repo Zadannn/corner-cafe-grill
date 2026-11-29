@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { StreetSign } from "@/components/StreetSign";
-import { streetSeries } from "@/data/home";
-import { menu } from "@/data/menu";
-import { ACCOLADE, COMMUNITY, IMAGES, RESTAURANT_NAME } from "@/data/site";
+import { streetSeries } from "@/config/content";
+import { menu } from "@/data/menuData";
+import { ACCOLADE, COMMUNITY, IMAGES, RESTAURANT_NAME } from "@/config/siteConfig";
 
 export const metadata: Metadata = {
   title: "Our Story",

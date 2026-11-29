@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { CONCEPT_MODE, SITE_URL } from "@/data/site";
+import { CONCEPT_MODE, SITE_URL } from "@/config/siteConfig";
 
 export const dynamic = "force-static";
 

@@ -4,7 +4,7 @@ import { MobileActionBar } from "@/components/MobileActionBar";
 import { OrderDrawer } from "@/components/OrderDrawer";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { AGENCY_NAME, CONCEPT_MODE, IMAGES, RESTAURANT_NAME, restaurantJsonLd, SITE_URL } from "@/data/site";
+import { AGENCY_NAME, CONCEPT_MODE, IMAGES, RESTAURANT_NAME, restaurantJsonLd, SITE_URL } from "@/config/siteConfig";
 import "./globals.css";
 
 const inter = localFont({

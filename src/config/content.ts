@@ -1,6 +1,6 @@
 /**
  * HOME PAGE + SIGNATURE CONTENT — the copy and featured items that make the
- * site feel like this particular business. Item names must match data/menu.ts.
+ * site feel like this particular business. Item names must match src/data/menuData.ts.
  * Set a section to null to hide it.
  */
 
@@ -76,7 +76,7 @@ export const warningSeries: {
 export const cateringTeaser = {
   title: "Feeding the office? Price it in 30 seconds.",
   text: "Breakfast platters, sandwich trays, party subs and hot lunch for 10 to 150 people. Build your order, get an instant estimate, then call to lock it in. Rated 5.0★ on ezCater.",
-  /** Package used for the sample order ticket (id from data/catering.ts). */
+  /** Package used for the sample order ticket (id from src/data/cateringData.ts). */
   samplePackageId: "sandwich-trays",
   sampleAddOnIds: ["sides", "drinks"] as string[],
 };

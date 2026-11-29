@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { formatPrice, type MenuCategory } from "@/data/menu";
-import { ORDER } from "@/data/site";
+import { formatPrice, type MenuCategory } from "@/data/menuData";
+import { ORDER } from "@/config/siteConfig";
 import { StreetSign } from "@/components/StreetSign";
 
-import { menuSearchPlaceholder, menuVariants as VARIANT } from "@/data/home";
+import { menuSearchPlaceholder, menuVariants as VARIANT } from "@/config/content";
 
 /**
  * Crawlable HTML menu: every item is in the server-rendered markup.

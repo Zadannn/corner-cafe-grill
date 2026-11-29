@@ -13,10 +13,10 @@ npm run build    # static files in out/
 
 | What | File |
 | --- | --- |
-| Business facts, hours, links, ratings, photos, `CONCEPT_MODE` | `data/site.ts` |
-| Menu (12 categories, 131 items, verified prices only) | `data/menu.ts` |
-| Home page copy, featured dishes, signature sections | `data/home.ts` |
-| Catering estimator packages and per-person ranges | `data/catering.ts` |
+| Business facts, hours, links, ratings, photos, `CONCEPT_MODE` | `src/config/siteConfig.ts` |
+| Menu (12 categories, 131 items, verified prices only) | `src/data/menuData.ts` |
+| Home page copy, featured dishes, signature sections | `src/config/content.ts` |
+| Catering estimator packages and per-person ranges | `src/data/cateringData.ts` |
 | Colours, radius, fonts (design tokens) | top of `app/globals.css` |
 
 ## Design: true to the shop
@@ -40,11 +40,11 @@ Taken from Corner Cafe & Grill's own logo, dark menu boards, green DELI sign, sa
 
 ## Before launch (confirm with the owner)
 
-- [ ] Set `CONCEPT_MODE = false` in `data/site.ts` (removes banner, enables indexing)
-- [ ] Public email → `EMAIL` in `data/site.ts` (enables "Email this quote")
+- [ ] Set `CONCEPT_MODE = false` in `src/config/siteConfig.ts` (removes banner, enables indexing)
+- [ ] Public email → `EMAIL` in `src/config/siteConfig.ts` (enables "Email this quote")
 - [ ] Exact TikTok URL (currently shown as a label only)
 - [ ] Weekday close: 4:00 PM (site/Google) vs 3:00 PM (Birdeye); no dinner banner
-- [ ] Catering per-person ranges in `data/catering.ts` (estimates derived from menu prices)
+- [ ] Catering per-person ranges in `src/data/cateringData.ts` (estimates derived from menu prices)
 - [ ] Prices for items currently showing "See ChowNow"
 - [ ] Download photos into `public/images/` and point `IMAGES` at them (currently hot-linked)
 - [ ] Photo usage approval

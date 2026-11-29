@@ -1,7 +1,7 @@
 /**
  * BUSINESS CONFIG — every client-specific fact lives here.
  * To reuse this codebase for another restaurant, rewrite this file,
- * data/menu.ts and data/catering.ts, then adjust the colour tokens at the
+ * src/data/menuData.ts and src/data/cateringData.ts, then adjust the colour tokens at the
  * top of app/globals.css. Components read only from these files.
  *
  * Source: "Corner Cafe Grill - Website Research Dossier" + master build prompt

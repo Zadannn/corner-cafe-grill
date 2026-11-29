@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CateringEstimator } from "@/components/CateringEstimator";
 import { PageHeader } from "@/components/PageHeader";
-import { IMAGES, ORDER, PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
+import { IMAGES, ORDER, PHONE_DISPLAY, PHONE_TEL } from "@/config/siteConfig";
 
 export const metadata: Metadata = {
   title: "Corporate Catering",

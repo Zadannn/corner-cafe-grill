@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { MenuBrowser } from "@/components/MenuBrowser";
 import { OrderButton } from "@/components/OrderButton";
 import { PageHeader } from "@/components/PageHeader";
-import { menu, menuItemCount } from "@/data/menu";
+import { menu, menuItemCount } from "@/data/menuData";
 
 export const metadata: Metadata = {
   title: "Menu",
