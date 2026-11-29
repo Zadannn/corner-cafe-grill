@@ -1,5 +1,6 @@
 /**
- * MENU DATA — source: ChowNow + Google Maps (research dossier, Nov 2026).
+ * MENU DATA — source: ChowNow + Google Maps (research dossier, Nov 2026);
+ * Delicious Sandwiches and Famous Chicken Grills prices verified on ChowNow (Nov 2026).
  * price: verified USD price. Leave it out when the price is not public;
  * the site then shows "See ChowNow". Never invent prices.
  * fromPrice: true = starting price (e.g. half sub, plain).
@@ -296,50 +297,76 @@ export const menu: MenuCategory[] = [
     "note": "House favorites.",
     "items": [
       {
-        "name": "Corner Sandwich",
-        "description": "Chicken breast, bacon, melted cheddar & herb mayo.",
-        "tag": "Best thing on the menu"
+        "name": "American Classic",
+        "description": "Roast beef, lettuce, tomato, mayo and melted American on a kaiser roll.",
+        "price": 8.5
+      },
+      {
+        "name": "Health Nut",
+        "description": "Turkey breast, light mayo, lettuce, tomato and melted Swiss on whole wheat.",
+        "price": 8.5
       },
       {
         "name": "Up In Smoke",
-        "description": "A regular favorite turkey sandwich.",
+        "description": "Smoked turkey, melted smoked mozzarella, lettuce and herb mayo on rye.",
+        "price": 8.5,
         "tag": "Reviewer pick"
       },
       {
-        "name": "American Classic"
+        "name": "Wurst Of All",
+        "description": "Liverwurst, melted Swiss, coleslaw, onions and spicy mustard on rye.",
+        "price": 8.5
       },
       {
-        "name": "Carnegie"
+        "name": "Carnegie",
+        "description": "Hot corned beef, Russian dressing, coleslaw and melted Swiss on rye.",
+        "price": 9.0
       },
       {
-        "name": "Garden Delight"
+        "name": "Garden Delight",
+        "description": "Tomatoes, cucumbers, squash, zucchini, onions, melted Swiss and balsamic on pita.",
+        "price": 9.0
       },
       {
-        "name": "Georgetown"
+        "name": "Honey",
+        "description": "Honey maple turkey, lettuce, tomato, honey mustard and melted Jack on pita.",
+        "price": 9.0
       },
       {
-        "name": "Health Nut"
+        "name": "New Orleans",
+        "description": "Roast beef, melted jalapeño cheese, mayo, lettuce and Louisiana hot sauce on a kaiser roll.",
+        "price": 9.0
       },
       {
-        "name": "Honey"
+        "name": "Texan",
+        "description": "Hot roast beef, BBQ sauce, shredded lettuce and melted sharp cheddar on a hero roll.",
+        "price": 9.0
       },
       {
-        "name": "Meltdown"
+        "name": "Georgetown",
+        "description": "Turkey, bacon, Russian dressing, tomato and melted Swiss on rye.",
+        "price": 9.5
       },
       {
-        "name": "New Orleans"
+        "name": "Corner Sandwich",
+        "description": "Sliced chicken breast, bacon, melted cheddar, lettuce, tomato and herb mayo on an Italian roll.",
+        "price": 10.0,
+        "tag": "Best thing on the menu"
       },
       {
-        "name": "Texan"
+        "name": "Meltdown",
+        "description": "Chicken salad, shredded lettuce and melted Jack on a toasted croissant.",
+        "price": 10.0
       },
       {
-        "name": "Tuna Croissant"
+        "name": "Tuna Croissant",
+        "description": "Tuna salad, tomato and melted American on a toasted croissant.",
+        "price": 10.0
       },
       {
-        "name": "Virginian"
-      },
-      {
-        "name": "Wurst Of All"
+        "name": "Virginian",
+        "description": "Baked Virginia ham, melted cheddar, herb mayo and lettuce on a toasted croissant.",
+        "price": 10.0
       },
       {
         "name": "Build-Your-Own Sandwich"
@@ -472,46 +499,72 @@ export const menu: MenuCategory[] = [
   },
   {
     "id": "grilled-chicken",
-    "name": "Grilled Chicken",
-    "short": "Grilled Chicken",
-    "note": "Sandwiches & wraps.",
+    "name": "Famous Chicken Grills",
+    "short": "Chicken Grills",
+    "note": "Every chicken grill is $10.",
     "items": [
       {
         "name": "Balsamic Chicken Wrap",
+        "price": 10.0,
         "tag": "Reviewer pick"
       },
       {
-        "name": "Buffalo Chicken Wrap"
+        "name": "Boardwalk Chicken",
+        "price": 10.0,
+        "description": "On pizza bread."
       },
       {
-        "name": "Boardwalk Chicken Sandwich"
+        "name": "Buffalo Chicken Wrap",
+        "price": 10.0
       },
       {
-        "name": "Cajun Chicken Wrap / Grill"
+        "name": "Cajun Chicken Grill Sandwich",
+        "price": 10.0
       },
       {
-        "name": "Chicken Caesar Wrap / Sandwich"
+        "name": "Chicken Caesar Sandwich",
+        "price": 10.0
       },
       {
-        "name": "Chicken Fajita Wrap / Quesadilla"
+        "name": "Chicken Fajitas",
+        "price": 10.0
       },
       {
-        "name": "Chicken Veggie Grill"
+        "name": "Chicken Quesadilla",
+        "price": 10.0
       },
       {
-        "name": "Healthy Haz Wrap"
+        "name": "Chicken Tenders (5) with Fries",
+        "price": 10.0
       },
       {
-        "name": "Marinated Chicken Tortilla"
+        "name": "Chicken Veggie Grill Sandwich",
+        "price": 10.0
       },
       {
-        "name": "Ranch Chicken Wrap / Grill"
+        "name": "Healthy Choice Chicken",
+        "price": 10.0
       },
       {
-        "name": "Rhode Island Red"
+        "name": "Healthy Has",
+        "price": 10.0,
+        "description": "Grilled Cajun chicken, sautéed spinach, peppers, onions and pepper jack."
       },
       {
-        "name": "Wise Guy Wrap"
+        "name": "Marinated Chicken Tortilla",
+        "price": 10.0
+      },
+      {
+        "name": "Ranch Chicken Grill Sandwich",
+        "price": 10.0
+      },
+      {
+        "name": "Rhode Island Red Sandwich",
+        "price": 10.0
+      },
+      {
+        "name": "Wise Guy Wrap",
+        "price": 10.0
       }
     ]
   },

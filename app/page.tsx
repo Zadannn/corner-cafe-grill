@@ -106,7 +106,13 @@ export default function HomePage() {
           <figure className="hero-photo stagger" style={{ ["--i" as string]: 2 }}>
             <span className="tape tape-left" aria-hidden="true" />
             <span className="tape tape-right" aria-hidden="true" />
-            <img src={IMAGES.hero.src} alt={IMAGES.hero.alt} width={800} height={600} fetchPriority="high" />
+            <img
+              src={IMAGES.storefront.src}
+              alt={IMAGES.storefront.alt}
+              width={IMAGES.storefront.width}
+              height={IMAGES.storefront.height}
+              fetchPriority="high"
+            />
             {stamp ? <Stamp className="hero-stamp" center={stamp.center} ring={stamp.ring} /> : null}
           </figure>
         </div>

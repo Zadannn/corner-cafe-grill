@@ -14,18 +14,20 @@ npm run build    # static files in out/
 | What | File |
 | --- | --- |
 | Business facts, hours, links, ratings, photos, `CONCEPT_MODE` | `data/site.ts` |
-| Menu (12 categories, 128 items, verified prices only) | `data/menu.ts` |
+| Menu (12 categories, 131 items, verified prices only) | `data/menu.ts` |
+| Home page copy, featured dishes, signature sections | `data/home.ts` |
 | Catering estimator packages and per-person ranges | `data/catering.ts` |
 | Colours, radius, fonts (design tokens) | top of `app/globals.css` |
 
-## Design: "Jersey corner deli"
+## Design: true to the shop
 
-Built to feel like the shop itself, not a generic cafe template:
+Taken from Corner Cafe & Grill's own logo, dark menu boards, green DELI sign, sage dining-room walls and checkered tablecloths:
 
-- **Type:** Alfa Slab One (deli-counter signage) for headlines, Overpass (descended from US highway-sign lettering) for labels and street signs, Caveat for hand-written chalkboard notes, Courier Prime for order tickets, Inter for body text.
-- **Colour:** espresso `#1C1917`, parchment `#FAF8F5`, butcher-paper kraft, mustard `#D97706`, griddle red `#B91C1C` for CTAs, street-sign green `#00653A` only for the Local Somerset Series.
-- **Signature pieces:** rotating "#12 Best Pork Roll in NJ" rubber stamp; mustard ticker; chalkboard cards; green street signs on poles for sandwiches named after Franklin Township roads; hazard-striped Heart Attack Grill section with an EKG trace and sticker tags; taped-on handwritten review; catering estimate printed as a zig-zag order ticket; menu board with dotted price leaders; gingham footer strip.
-- **Feel:** chunky press-down buttons, hard offset shadows, 3px ink rules between sections, grain texture on paper surfaces. All motion respects `prefers-reduced-motion`.
+- **Colour:** chalkboard black `#141414` / `#1E1E1E`, chalk white `#FAF9F6` / `#FFFFFF`, deli-sign green `#1F5E3B` (hover `#17472C`) for CTAs, dining-room sage `#E7EFE8` / `#6E8570`, rustic wood `#5C4A3E` / `#D6D1C7`. One red (`#B42318`) is used only for the "Closed" status dot.
+- **Type:** Oswald (condensed uppercase, echoing the CORNER CAFE wordmark) for headings, tabs and buttons; Pacifico script used sparingly (taglines, photo captions); Inter for body and menu descriptions; Courier Prime on the catering order ticket.
+- **Menu:** a digital take on their dark menu boards. Dark sticky search and tab bar, dark category header bars, and full dark-board treatment for the Local Somerset Series (green street signs) and the Heart Attack Grill.
+- **Deli details:** thin black-and-white checker trim under the header, under the menu bar, around the Heart Attack Grill and above the footer.
+- **Logo:** `components/Logo.tsx` shows the official logo cropped to its top 72% (`LOGO_CROP`), because the artwork's bottom line has a phone typo ("873 - 3779"). The verified (732) 873-3799 is always rendered as HTML beside it. If the image fails to load, a text wordmark is shown instead.
 
 ## Features
 
@@ -40,7 +42,7 @@ Built to feel like the shop itself, not a generic cafe template:
 
 - [ ] Set `CONCEPT_MODE = false` in `data/site.ts` (removes banner, enables indexing)
 - [ ] Public email → `EMAIL` in `data/site.ts` (enables "Email this quote")
-- [ ] Instagram handle and exact TikTok URL
+- [ ] Exact TikTok URL (currently shown as a label only)
 - [ ] Weekday close: 4:00 PM (site/Google) vs 3:00 PM (Birdeye); no dinner banner
 - [ ] Catering per-person ranges in `data/catering.ts` (estimates derived from menu prices)
 - [ ] Prices for items currently showing "See ChowNow"

@@ -14,27 +14,19 @@ const inter = localFont({
   weight: "100 900",
 });
 
-/** Deli-sign display face. */
-const slab = localFont({
-  src: "../node_modules/@fontsource/alfa-slab-one/files/alfa-slab-one-latin-400-normal.woff2",
-  variable: "--nf-slab",
+/** Condensed uppercase headings, echoing the CORNER CAFE wordmark. */
+const oswald = localFont({
+  src: "../node_modules/@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2",
+  variable: "--nf-display",
   display: "swap",
+  weight: "200 700",
 });
 
-/** Highway-Gothic-style face for street signs and labels. */
-const overpass = localFont({
-  src: "../node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2",
-  variable: "--nf-sign",
+/** Script accent, echoing the "& Grill" in the logo. Use sparingly. */
+const pacifico = localFont({
+  src: "../node_modules/@fontsource/pacifico/files/pacifico-latin-400-normal.woff2",
+  variable: "--nf-script",
   display: "swap",
-  weight: "100 900",
-});
-
-/** Handwritten chalkboard notes, used sparingly. */
-const caveat = localFont({
-  src: "../node_modules/@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2",
-  variable: "--nf-hand",
-  display: "swap",
-  weight: "400 700",
 });
 
 /** Order-ticket typewriter face. */
@@ -58,14 +50,14 @@ export const metadata: Metadata = {
   robots: CONCEPT_MODE ? { index: false, follow: false } : { index: true, follow: true },
   icons: { icon: "/favicon.svg" },
   alternates: { canonical: "/" },
-  openGraph: { title, description, type: "website", locale: "en_US", siteName: RESTAURANT_NAME, images: [IMAGES.cover.src] },
+  openGraph: { title, description, type: "website", locale: "en_US", siteName: RESTAURANT_NAME, images: [IMAGES.storefront.src] },
 };
 
-export const viewport: Viewport = { themeColor: "#1C1917" };
+export const viewport: Viewport = { themeColor: "#141414" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${slab.variable} ${overpass.variable} ${caveat.variable} ${courier.variable}`}>
+    <html lang="en" className={`${inter.variable} ${oswald.variable} ${pacifico.variable} ${courier.variable}`}>
       <body>
         <a className="skip-link" href="#content">
           Skip to content

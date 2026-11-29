@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { OpenStatus } from "@/components/OpenStatus";
 import { OrderButton } from "@/components/OrderButton";
-import { nav, PHONE_DISPLAY, PHONE_TEL, RESTAURANT_NAME, TAGLINE, WORDMARK } from "@/data/site";
+import { Logo } from "@/components/Logo";
+import { nav, PHONE_DISPLAY, PHONE_TEL, RESTAURANT_NAME, SOCIAL, TAGLINE } from "@/data/site";
 
 function current(pathname: string, href: string) {
   const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
@@ -31,16 +32,26 @@ export function SiteHeader() {
       <div className="topline">
         <div className="wrap topline-row">
           <OpenStatus />
-          <a href={PHONE_TEL} className="topline-phone">
-            {PHONE_DISPLAY}
-          </a>
+          <span className="topline-right">
+            {SOCIAL.filter((s) => s.url).map((s) => (
+              <a key={s.label} href={s.url!} className="topline-social" target="_blank" rel="noopener noreferrer">
+                {s.label}
+              </a>
+            ))}
+            <a href={PHONE_TEL} className="topline-phone">
+              {PHONE_DISPLAY}
+            </a>
+          </span>
         </div>
       </div>
       <div className="wrap header-bar">
         <Link href="/" className="wordmark" aria-label={`${RESTAURANT_NAME} home`}>
-          <strong>{WORDMARK.main}</strong>
-          {WORDMARK.script ? <em>{WORDMARK.script}</em> : null}
-          <span>{TAGLINE}</span>
+          <Logo className="wordmark-logo" />
+          <span className="wordmark-text">
+            <span className="sr-only">{RESTAURANT_NAME}. </span>
+            <span className="wordmark-tag">{TAGLINE}</span>
+            <span className="wordmark-phone">{PHONE_DISPLAY}</span>
+          </span>
         </Link>
         <nav className="desktop-nav" aria-label="Primary">
           {nav

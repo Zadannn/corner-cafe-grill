@@ -8,6 +8,7 @@ import {
   AMENITIES,
   EMAIL,
   HOURS_NOTE,
+  IMAGES,
   MAPS_DIRECTIONS,
   MAPS_EMBED,
   PHONE_DISPLAY,
@@ -56,6 +57,16 @@ export default function VisitPage() {
             <h2 className="h3">Hours</h2>
             <HoursTable />
             <p className="fine-print">{HOURS_NOTE}</p>
+            <figure className="framed-photo visit-photo">
+              <img
+                src={IMAGES.storefront.src}
+                alt={IMAGES.storefront.alt}
+                width={IMAGES.storefront.width}
+                height={IMAGES.storefront.height}
+                loading="lazy"
+              />
+              <figcaption>Look for the green DELI sign.</figcaption>
+            </figure>
             <h2 className="h3">Good to know</h2>
             <ul className="amenity-list">
               {AMENITIES.map((a) => (

@@ -45,9 +45,28 @@ export default function StoryPage() {
               ({ACCOLADE.source}).
             </p>
           </div>
-          <figure className="framed-photo">
-            <img src={IMAGES.storefront.src} alt={IMAGES.storefront.alt} loading="lazy" />
-          </figure>
+          <div className="photo-stack">
+            <figure className="framed-photo">
+              <img
+                src={IMAGES.interior.src}
+                alt={IMAGES.interior.alt}
+                width={IMAGES.interior.width}
+                height={IMAGES.interior.height}
+                loading="lazy"
+              />
+              <figcaption>Our dining room on Amwell Road.</figcaption>
+            </figure>
+            <figure className="framed-photo is-board">
+              <img
+                src={IMAGES.menuBoard.src}
+                alt={IMAGES.menuBoard.alt}
+                width={IMAGES.menuBoard.width}
+                height={IMAGES.menuBoard.height}
+                loading="lazy"
+              />
+              <figcaption>Where it started: the original specialty sandwich board.</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
       <Reveal>

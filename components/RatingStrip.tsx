@@ -19,9 +19,9 @@ export function RatingStrip() {
       ))}
       <li className="is-accolade">
         <a href={ACCOLADE.url} target="_blank" rel="noopener noreferrer">
-          <span className="rating-score">#12</span>
+          <span className="rating-score">{ACCOLADE.badge}</span>
           <span className="rating-meta">
-            <strong>Best Pork Roll</strong> in New Jersey
+            <strong>{ACCOLADE.badgeLine1}</strong> {ACCOLADE.badgeLine2}
           </span>
         </a>
       </li>
