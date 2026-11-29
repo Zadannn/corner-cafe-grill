@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
+import { StreetSign } from "@/components/StreetSign";
 import { menu } from "@/data/menu";
 import { ACCOLADE, COMMUNITY, IMAGES, RESTAURANT_NAME } from "@/data/site";
 
@@ -30,14 +31,14 @@ export default function StoryPage() {
             </p>
             <p className="street-tags">
               {streets.map((s) => (
-                <span key={s.name}>{s.name}</span>
+                <StreetSign key={s.name} name={s.name} small />
               ))}
             </p>
             <h2>Recognized for our pork roll</h2>
             <p>
               Our Taylor pork roll, egg &amp; cheese was ranked{" "}
               <a className="text-link" href={ACCOLADE.url} target="_blank" rel="noopener noreferrer">
-                {ACCOLADE.title.replace("#12 ", "#12 ")}
+                {ACCOLADE.title}
               </a>{" "}
               ({ACCOLADE.source}).
             </p>

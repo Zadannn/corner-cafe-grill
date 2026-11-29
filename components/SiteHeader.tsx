@@ -38,9 +38,8 @@ export function SiteHeader() {
       </div>
       <div className="wrap header-bar">
         <Link href="/" className="wordmark" aria-label={`${RESTAURANT_NAME} home`}>
-          <strong>
-            Corner Cafe <em>&amp;</em> Grill
-          </strong>
+          <strong>Corner Cafe</strong>
+          <em>&amp; Grill</em>
           <span>{TAGLINE}</span>
         </Link>
         <nav className="desktop-nav" aria-label="Primary">

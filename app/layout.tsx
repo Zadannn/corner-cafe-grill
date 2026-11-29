@@ -9,17 +9,41 @@ import "./globals.css";
 
 const inter = localFont({
   src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
-  variable: "--font-inter",
+  variable: "--nf-inter",
   display: "swap",
   weight: "100 900",
 });
 
-const fraunces = localFont({
+/** Deli-sign display face. */
+const slab = localFont({
+  src: "../node_modules/@fontsource/alfa-slab-one/files/alfa-slab-one-latin-400-normal.woff2",
+  variable: "--nf-slab",
+  display: "swap",
+});
+
+/** Highway-Gothic-style face for street signs and labels. */
+const overpass = localFont({
+  src: "../node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2",
+  variable: "--nf-sign",
+  display: "swap",
+  weight: "100 900",
+});
+
+/** Handwritten chalkboard notes, used sparingly. */
+const caveat = localFont({
+  src: "../node_modules/@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2",
+  variable: "--nf-hand",
+  display: "swap",
+  weight: "400 700",
+});
+
+/** Order-ticket typewriter face. */
+const courier = localFont({
   src: [
-    { path: "../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2", style: "normal", weight: "100 900" },
-    { path: "../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2", style: "italic", weight: "100 900" },
+    { path: "../node_modules/@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2", weight: "400" },
+    { path: "../node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2", weight: "700" },
   ],
-  variable: "--font-fraunces",
+  variable: "--nf-ticket",
   display: "swap",
 });
 
@@ -41,7 +65,7 @@ export const viewport: Viewport = { themeColor: "#1C1917" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${inter.variable} ${slab.variable} ${overpass.variable} ${caveat.variable} ${courier.variable}`}>
       <body>
         <a className="skip-link" href="#content">
           Skip to content

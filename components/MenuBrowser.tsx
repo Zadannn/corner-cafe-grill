@@ -3,6 +3,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatPrice, type MenuCategory } from "@/data/menu";
 import { ORDER } from "@/data/site";
+import { StreetSign } from "@/components/StreetSign";
+
+/** Categories that get a signature treatment on the board. */
+const VARIANT: Record<string, "street" | "warning" | undefined> = {
+  "local-somerset": "street",
+  "heart-attack-grill": "warning",
+};
 
 /**
  * Crawlable HTML menu: every item is in the server-rendered markup.
@@ -108,9 +115,21 @@ export function MenuBrowser({ categories }: { categories: MenuCategory[] }) {
           </div>
         ) : (
           visible.map((category) => (
-            <section key={category.id} id={category.id} className="menu-section" aria-labelledby={`${category.id}-h`}>
+            <section
+              key={category.id}
+              id={category.id}
+              className="menu-section"
+              data-variant={VARIANT[category.id]}
+              aria-labelledby={`${category.id}-h`}
+            >
               <header className="menu-section-head">
                 <div>
+                  {VARIANT[category.id] === "warning" ? (
+                    <p className="warning-label is-small">
+                      <span aria-hidden="true">⚠</span> Not for the faint of heart
+                    </p>
+                  ) : null}
+                  {VARIANT[category.id] === "street" ? <p className="eyebrow">Named for Franklin Township</p> : null}
                   <h2 id={`${category.id}-h`}>{category.name}</h2>
                   {category.note ? <p>{category.note}</p> : null}
                 </div>
@@ -118,23 +137,34 @@ export function MenuBrowser({ categories }: { categories: MenuCategory[] }) {
                   Order {category.short}
                 </a>
               </header>
-              <ul className="dish-grid">
+              <ul className="board">
                 {category.items.map((item) => {
                   const price = formatPrice(item);
                   return (
-                    <li key={item.name} className="dish-card">
-                      <div className="dish-top">
-                        <h3>{item.name}</h3>
-                        {price ? (
-                          <span className="dish-price">{price}</span>
+                    <li key={item.name} className="board-item">
+                      <div className="board-line">
+                        {VARIANT[category.id] === "street" ? (
+                          <h3>
+                            <StreetSign name={item.name} small />
+                          </h3>
                         ) : (
-                          <a className="dish-price is-link" href={ORDER.primary.url} target="_blank" rel="noopener noreferrer">
+                          <h3>{item.name}</h3>
+                        )}
+                        <span className="leader" aria-hidden="true" />
+                        {price ? (
+                          <span className="board-price">{price}</span>
+                        ) : (
+                          <a className="board-price is-link" href={ORDER.primary.url} target="_blank" rel="noopener noreferrer">
                             See {ORDER.primary.name}
                           </a>
                         )}
                       </div>
-                      {item.tag ? <span className="dish-tag">{item.tag}</span> : null}
-                      {item.description ? <p>{item.description}</p> : null}
+                      {item.description || item.tag ? (
+                        <p className="board-desc">
+                          {item.tag ? <span className="board-tag">{item.tag}</span> : null}
+                          {item.description}
+                        </p>
+                      ) : null}
                     </li>
                   );
                 })}

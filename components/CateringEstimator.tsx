@@ -176,7 +176,12 @@ export function CateringEstimator() {
         </fieldset>
       </form>
 
-      <aside className="estimate-card" aria-live="polite">
+      <aside className="estimate-card ticket" aria-live="polite">
+        <p className="ticket-head">
+          CORNER CAFE &amp; GRILL
+          <br />
+          CATERING ESTIMATE
+        </p>
         <p className="eyebrow">Your estimate</p>
         {estimate ? (
           <>

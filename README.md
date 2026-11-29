@@ -18,6 +18,15 @@ npm run build    # static files in out/
 | Catering estimator packages and per-person ranges | `data/catering.ts` |
 | Colours, radius, fonts (design tokens) | top of `app/globals.css` |
 
+## Design: "Jersey corner deli"
+
+Built to feel like the shop itself, not a generic cafe template:
+
+- **Type:** Alfa Slab One (deli-counter signage) for headlines, Overpass (descended from US highway-sign lettering) for labels and street signs, Caveat for hand-written chalkboard notes, Courier Prime for order tickets, Inter for body text.
+- **Colour:** espresso `#1C1917`, parchment `#FAF8F5`, butcher-paper kraft, mustard `#D97706`, griddle red `#B91C1C` for CTAs, street-sign green `#00653A` only for the Local Somerset Series.
+- **Signature pieces:** rotating "#12 Best Pork Roll in NJ" rubber stamp; mustard ticker; chalkboard cards; green street signs on poles for sandwiches named after Franklin Township roads; hazard-striped Heart Attack Grill section with an EKG trace and sticker tags; taped-on handwritten review; catering estimate printed as a zig-zag order ticket; menu board with dotted price leaders; gingham footer strip.
+- **Feel:** chunky press-down buttons, hard offset shadows, 3px ink rules between sections, grain texture on paper surfaces. All motion respects `prefers-reduced-motion`.
+
 ## Features
 
 - Crawlable HTML menu with sticky category tabs, scroll-spy and instant search

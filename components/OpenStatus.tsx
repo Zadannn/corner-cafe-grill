@@ -19,8 +19,8 @@ export function OpenStatus({ className = "" }: { className?: string }) {
       <span className="status-dot" aria-hidden="true" />
       {status ? (
         <>
-          <strong>{status.label}</strong>
-          {status.detail ? <span> · {status.detail}</span> : null}
+          <strong>{status.open ? "Now serving" : status.label}</strong>
+          {status.detail ? <span> · {status.open && status.label === "Closing soon" ? `closing soon, ${status.detail}` : status.detail}</span> : null}
         </>
       ) : (
         <span>Checking hours…</span>
