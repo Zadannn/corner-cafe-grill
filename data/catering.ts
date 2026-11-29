@@ -49,12 +49,12 @@ export const cateringPackages: CateringPackage[] = [
   },
 ];
 
-export type CateringAddOn = { id: string; name: string; perPerson: [number, number] };
+export type CateringAddOn = { id: string; name: string; short: string; perPerson: [number, number] };
 
 export const cateringAddOns: CateringAddOn[] = [
-  { id: "sides", name: "Homemade macaroni, potato salad or cole slaw", perPerson: [1.5, 2.5] },
-  { id: "fries", name: "Fries, tater tots or corn nuggets", perPerson: [2, 3] },
-  { id: "drinks", name: "Drinks (juice, soda, water)", perPerson: [1.5, 2.5] },
+  { id: "sides", name: "Homemade macaroni, potato salad or cole slaw", short: "Homemade sides", perPerson: [1.5, 2.5] },
+  { id: "fries", name: "Fries, tater tots or corn nuggets", short: "Fries & tots", perPerson: [2, 3] },
+  { id: "drinks", name: "Drinks (juice, soda, water)", short: "Drinks", perPerson: [1.5, 2.5] },
 ];
 
 export const GUESTS = { min: 10, max: 150, step: 5, initial: 25 } as const;

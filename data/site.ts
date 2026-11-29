@@ -18,6 +18,10 @@ export const AGENCY_NAME = "Northstar";
 
 export const RESTAURANT_NAME = "Corner Cafe & Grill";
 export const SHORT_NAME = "Corner Cafe";
+/** Header logo: bold slab part + handwritten script part. */
+export const WORDMARK = { main: "Corner Cafe", script: "& Grill" };
+/** One line under the name in the footer. */
+export const FOOTER_BLURB = "Family-owned breakfast & lunch, made with love on Amwell Road.";
 export const TAGLINE = "Breakfast & Lunch Deli · Somerset, NJ";
 export const SITE_URL = "https://www.cornercafegrill.com";
 

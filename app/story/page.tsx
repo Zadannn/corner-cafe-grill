@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { StreetSign } from "@/components/StreetSign";
+import { streetSeries } from "@/data/home";
 import { menu } from "@/data/menu";
 import { ACCOLADE, COMMUNITY, IMAGES, RESTAURANT_NAME } from "@/data/site";
 
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
 };
 
 export default function StoryPage() {
-  const streets = menu.find((c) => c.id === "local-somerset")!.items;
+  const seriesId = streetSeries?.categoryId;
+  const streets = menu.find((c) => c.id === seriesId)?.items ?? [];
   return (
     <>
       <PageHeader

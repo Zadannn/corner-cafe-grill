@@ -9,6 +9,7 @@ import { Reveal } from "@/components/Reveal";
 import { Stamp } from "@/components/Stamp";
 import { StreetSign } from "@/components/StreetSign";
 import { cateringAddOns, cateringPackages } from "@/data/catering";
+import { cateringTeaser, counter, hero, stamp, streetSeries, ticker, visit, warningSeries } from "@/data/home";
 import { formatPrice, menu, menuItemCount } from "@/data/menu";
 import {
   ADDRESS_LINES,
@@ -21,46 +22,42 @@ import {
   TESTIMONIAL,
 } from "@/data/site";
 
-const tickerItems = [
-  "Taylor pork roll, egg & cheese",
-  "Best Subs in Jersey",
-  "Cardiac Arrest Burger",
-  "Sloppy Joe triple decker",
-  "House cheesesteak",
-  "Homemade potato & macaroni salad",
-  "Corn nuggets",
-  "Breakfast from 6:30 AM",
-] as const;
+function cat(id: string) {
+  const found = menu.find((c) => c.id === id);
+  if (!found) throw new Error(`data/home.ts references unknown menu category "${id}"`);
+  return found;
+}
 
-const counter = [
-  {
-    id: "breakfast-sandwiches",
-    pick: "Meat, Egg & Cheese",
-    note: "Taylor pork roll, bacon, sausage or ham. On a kaiser roll, the Jersey way.",
-  },
-  {
-    id: "subs",
-    pick: "Italian Sub",
-    note: "Half or whole, plain or with THE WORKS. Eighteen ways to build one.",
-  },
-  {
-    id: "triple-deckers",
-    pick: "Sloppy Joe Triple Decker",
-    note: "The North Jersey deli classic, stacked three high.",
-  },
-] as const;
+function item(categoryId: string, name: string) {
+  const found = cat(categoryId).items.find((i) => i.name === name);
+  if (!found) throw new Error(`data/home.ts references unknown item "${name}" in "${categoryId}"`);
+  return found;
+}
+
+/** Draws every "&" in the accent colour. */
+function withAmp(text: string) {
+  return text.split("&").flatMap((part, i) =>
+    i === 0
+      ? [part]
+      : [
+          <span key={i} className="amp">
+            &amp;
+          </span>,
+          part,
+        ],
+  );
+}
 
 /** Sample ticket on the home page, computed from the real estimator data. */
 function sampleTicket(guests = 25) {
   const r5 = (n: number) => Math.round(n / 5) * 5;
   const range = ([lo, hi]: [number, number]) => [r5(lo * guests), r5(hi * guests)] as const;
-  const trays = cateringPackages.find((p) => p.id === "sandwich-trays")!;
-  const sides = cateringAddOns.find((a) => a.id === "sides")!;
-  const drinks = cateringAddOns.find((a) => a.id === "drinks")!;
+  const pkg = cateringPackages.find((p) => p.id === cateringTeaser.samplePackageId) ?? cateringPackages[0];
   const rows = [
-    { label: `${guests} × ${trays.name}`, r: range(trays.perPerson) },
-    { label: "+ Homemade sides", r: range(sides.perPerson) },
-    { label: "+ Drinks", r: range(drinks.perPerson) },
+    { label: `${guests} × ${pkg.name}`, r: range(pkg.perPerson) },
+    ...cateringAddOns
+      .filter((a) => cateringTeaser.sampleAddOnIds.includes(a.id))
+      .map((a) => ({ label: `+ ${a.short}`, r: range(a.perPerson) })),
   ];
   const total: [number, number] = [0, 0];
   for (const row of rows) {
@@ -70,15 +67,12 @@ function sampleTicket(guests = 25) {
   return { rows, total };
 }
 
-function cat(id: string) {
-  return menu.find((c) => c.id === id)!;
-}
-
 export default function HomePage() {
-  const local = cat("local-somerset");
-  const heart = cat("heart-attack-grill");
-  const cardiac = heart.items.find((i) => i.name === "Cardiac Arrest Burger")!;
   const ticket = sampleTicket();
+  const street = streetSeries ? cat(streetSeries.categoryId) : null;
+  const warning = warningSeries ? cat(warningSeries.categoryId) : null;
+  const featured = warningSeries ? item(warningSeries.categoryId, warningSeries.featuredItem) : null;
+  const [ledeBefore, ledeAfter = ""] = warningSeries ? warningSeries.lede.split("{featured}") : ["", ""];
 
   return (
     <>
@@ -87,15 +81,14 @@ export default function HomePage() {
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="hand-note stagger" style={{ ["--i" as string]: 0 }}>
-              Family-owned · made with love on Amwell Rd
+              {hero.note}
             </p>
             <h1 className="hero-title stagger" style={{ ["--i" as string]: 1 }}>
-              Pork roll, egg <span className="amp">&amp;</span> cheese.
-              <span className="hero-title-sub">Ranked #12 in all of New Jersey.</span>
+              {withAmp(hero.title)}
+              <span className="hero-title-sub">{hero.kicker}</span>
             </h1>
             <p className="lede stagger" style={{ ["--i" as string]: 2 }}>
-              Somerset&apos;s neighborhood breakfast &amp; lunch deli. Hot off the griddle from 6:30, with
-              sandwiches named after the Franklin Township streets we call home.
+              {hero.lede}
             </p>
             <div className="hero-actions stagger" style={{ ["--i" as string]: 3 }}>
               <OrderButton className="btn btn-accent btn-lg">Order Pickup</OrderButton>
@@ -114,12 +107,12 @@ export default function HomePage() {
             <span className="tape tape-left" aria-hidden="true" />
             <span className="tape tape-right" aria-hidden="true" />
             <img src={IMAGES.hero.src} alt={IMAGES.hero.alt} width={800} height={600} fetchPriority="high" />
-            <Stamp className="hero-stamp" center="#12" ring="BEST PORK ROLL IN NEW JERSEY ★ ONLYINYOURSTATE ★ " />
+            {stamp ? <Stamp className="hero-stamp" center={stamp.center} ring={stamp.ring} /> : null}
           </figure>
         </div>
       </section>
 
-      <Marquee items={tickerItems} />
+      <Marquee items={ticker} />
 
       <section className="section section-tight">
         <div className="wrap">
@@ -133,24 +126,24 @@ export default function HomePage() {
           <div className="wrap">
             <div className="section-head">
               <div>
-                <p className="eyebrow">At the counter</p>
-                <h2>What Somerset orders.</h2>
+                <p className="eyebrow">{counter.eyebrow}</p>
+                <h2>{counter.title}</h2>
               </div>
               <Link className="btn btn-line" href="/menu/">
                 Full menu
               </Link>
             </div>
             <div className="counter-grid">
-              {counter.map((c) => {
-                const category = cat(c.id);
-                const item = category.items.find((i) => i.name === c.pick)!;
+              {counter.picks.map((c) => {
+                const category = cat(c.categoryId);
+                const dish = item(c.categoryId, c.item);
                 return (
-                  <Link key={c.id} href={`/menu/#${c.id}`} className="board-card">
+                  <Link key={c.categoryId} href={`/menu/#${c.categoryId}`} className="board-card">
                     <span className="board-card-cat">{category.name}</span>
                     <span className="board-card-line">
-                      <strong>{item.name}</strong>
+                      <strong>{dish.name}</strong>
                       <span className="leader" aria-hidden="true" />
-                      <span className="board-card-price">{formatPrice(item)}</span>
+                      <span className="board-card-price">{formatPrice(dish) ?? ""}</span>
                     </span>
                     <span className="board-card-note">{c.note}</span>
                     <span className="board-card-cta">
@@ -164,65 +157,66 @@ export default function HomePage() {
         </section>
       </Reveal>
 
-      {/* ---------- Local Somerset Series ---------- */}
-      <Reveal>
-        <section className="section section-street">
-          <div className="wrap">
-            <div className="section-head">
-              <div>
-                <p className="eyebrow">The Local Somerset Series</p>
-                <h2>Order by street name.</h2>
-                <p className="section-lede">
-                  Every specialty sandwich is named for a road, school or neighborhood in Franklin Township. Find your
-                  corner.
-                </p>
+      {/* ---------- Street-sign series ---------- */}
+      {streetSeries && street ? (
+        <Reveal>
+          <section className="section section-street">
+            <div className="wrap">
+              <div className="section-head">
+                <div>
+                  <p className="eyebrow">{streetSeries.eyebrow}</p>
+                  <h2>{streetSeries.title}</h2>
+                  <p className="section-lede">{streetSeries.lede}</p>
+                </div>
+                <Link className="btn btn-light" href={`/menu/#${street.id}`}>
+                  See the series
+                </Link>
               </div>
-              <Link className="btn btn-light" href="/menu/#local-somerset">
-                See the series
-              </Link>
+              <ul className="sign-grid">
+                {street.items.map((i) => (
+                  <li key={i.name} className="sign-post">
+                    <StreetSign name={i.name} />
+                    <div className="sign-post-body">
+                      {i.description ? <p>{i.description}</p> : null}
+                      {formatPrice(i) ? <span className="sign-post-price">{formatPrice(i)}</span> : null}
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="sign-grid">
-              {local.items.map((item) => (
-                <li key={item.name} className="sign-post">
-                  <StreetSign name={item.name} />
-                  <div className="sign-post-body">
-                    <p>{item.description}</p>
-                    <span className="sign-post-price">{formatPrice(item)}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      </Reveal>
+          </section>
+        </Reveal>
+      ) : null}
 
-      {/* ---------- Heart Attack Grill ---------- */}
-      <Reveal>
-        <section className="section section-warning">
-          <div className="wrap warning-grid">
-            <div>
-              <p className="warning-label">
-                <span aria-hidden="true">⚠</span> Warning: not for the faint of heart
-              </p>
-              <h2>The Heart Attack Grill.</h2>
-              <HeartLine />
-              <p className="warning-lede">
-                Our signature indulgent creations. Start with the <strong>{cardiac.name}</strong>:{" "}
-                {cardiac.description?.toLowerCase()} Work up to the Quadruple Bypass. Finish with a 2 lb Runny
-                Bucket, if you dare.
-              </p>
-              <OrderButton className="btn btn-accent btn-lg">Order if you dare</OrderButton>
+      {/* ---------- Warning series ---------- */}
+      {warningSeries && warning && featured ? (
+        <Reveal>
+          <section className="section section-warning">
+            <div className="wrap warning-grid">
+              <div>
+                <p className="warning-label">
+                  <span aria-hidden="true">⚠</span> {warningSeries.label}
+                </p>
+                <h2>{warningSeries.title}</h2>
+                <HeartLine />
+                <p className="warning-lede">
+                  {ledeBefore}
+                  <strong>{featured.name}</strong>
+                  {ledeAfter.replace("{description}", featured.description?.toLowerCase() ?? "")}
+                </p>
+                <OrderButton className="btn btn-accent btn-lg">{warningSeries.cta}</OrderButton>
+              </div>
+              <ul className="warning-list" aria-label={`${warning.name} items`}>
+                {warning.items.map((i, n) => (
+                  <li key={i.name} style={{ ["--r" as string]: `${((n * 37) % 7) - 3}deg` }}>
+                    {i.name}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="warning-list" aria-label="Heart Attack Grill items">
-              {heart.items.map((item, i) => (
-                <li key={item.name} style={{ ["--r" as string]: `${((i * 37) % 7) - 3}deg` }}>
-                  {item.name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      </Reveal>
+          </section>
+        </Reveal>
+      ) : null}
 
       {/* ---------- Review ---------- */}
       <Reveal>
@@ -250,18 +244,15 @@ export default function HomePage() {
           <div className="wrap split">
             <div>
               <p className="eyebrow">Catering</p>
-              <h2>Feeding the office? Price it in 30 seconds.</h2>
-              <p>
-                Breakfast platters, sandwich trays, party subs and hot lunch for 10 to 150 people. Build your order,
-                get an instant estimate, then call to lock it in. Rated 5.0★ on ezCater.
-              </p>
+              <h2>{cateringTeaser.title}</h2>
+              <p>{cateringTeaser.text}</p>
               <Link className="btn btn-dark btn-lg" href="/catering/">
                 Build a catering quote
               </Link>
             </div>
             <div className="ticket ticket-preview" aria-hidden="true">
               <p className="ticket-head">
-                CORNER CAFE &amp; GRILL
+                {RESTAURANT_NAME.toUpperCase()}
                 <br />
                 CATERING ORDER
               </p>
@@ -279,7 +270,7 @@ export default function HomePage() {
                   ${ticket.total[0]}–${ticket.total[1]}
                 </span>
               </p>
-              <p className="ticket-foot">THANK YOU · SEE YOU AT THE CORNER</p>
+              <p className="ticket-foot">THANK YOU · SEE YOU SOON</p>
             </div>
           </div>
         </section>
@@ -290,11 +281,10 @@ export default function HomePage() {
         <section className="section">
           <div className="wrap visit-grid">
             <div>
-              <p className="eyebrow">Find the corner</p>
-              <h2>1695 Amwell Road.</h2>
+              <p className="eyebrow">{visit.eyebrow}</p>
+              <h2>{visit.title}</h2>
               <p>
-                {ADDRESS_LINES[0]}, {ADDRESS_LINES[1]}. Free parking lot out front, plus street parking and a
-                wheelchair-accessible entrance.
+                {ADDRESS_LINES[0]}, {ADDRESS_LINES[1]}. {visit.text}
               </p>
               <HoursTable />
               <p className="visit-actions">

@@ -5,11 +5,7 @@ import { formatPrice, type MenuCategory } from "@/data/menu";
 import { ORDER } from "@/data/site";
 import { StreetSign } from "@/components/StreetSign";
 
-/** Categories that get a signature treatment on the board. */
-const VARIANT: Record<string, "street" | "warning" | undefined> = {
-  "local-somerset": "street",
-  "heart-attack-grill": "warning",
-};
+import { menuSearchPlaceholder, menuVariants as VARIANT } from "@/data/home";
 
 /**
  * Crawlable HTML menu: every item is in the server-rendered markup.
@@ -74,7 +70,7 @@ export function MenuBrowser({ categories }: { categories: MenuCategory[] }) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search pork roll, cheesesteak, wraps…"
+              placeholder={menuSearchPlaceholder}
               autoComplete="off"
             />
           </form>

@@ -5,6 +5,7 @@ import {
   ADDRESS_LINES,
   AGENCY_NAME,
   CONCEPT_MODE,
+  FOOTER_BLURB,
   MAPS_DIRECTIONS,
   nav,
   PHONE_DISPLAY,
@@ -20,7 +21,7 @@ export function SiteFooter() {
       <div className="wrap footer-grid">
         <div>
           <p className="footer-name">{RESTAURANT_NAME}</p>
-          <p>Family-owned breakfast &amp; lunch, made with love on Amwell Road.</p>
+          <p>{FOOTER_BLURB}</p>
           <p>
             <a href={MAPS_DIRECTIONS} target="_blank" rel="noopener noreferrer">
               {ADDRESS_LINES[0]}
