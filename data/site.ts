@@ -147,8 +147,9 @@ export const AMENITIES = [
  * Photos need the owner's OK before going public.
  */
 export const IMAGES = {
-  /** Official logo, 2500×1330. The bottom line of the artwork has a phone typo
-   *  ("873 - 3779"), so the Logo component crops to the top LOGO_CROP of the image. */
+  /** Official logo. The bottom line of the artwork has a phone typo ("873 - 3779"),
+   *  so the Logo component crops to the top LOGO_CROP of the image's real height
+   *  (measured on load; the CDN's proportions may differ from the URL's w/h hints). */
   logo: {
     src: "https://static.wixstatic.com/media/2c8013_dc28c7144ff64c8db142093698a7094f~mv2.jpg/v1/fit/w_2500,h_1330,al_c/2c8013_dc28c7144ff64c8db142093698a7094f~mv2.jpg",
     width: 2500,

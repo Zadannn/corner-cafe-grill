@@ -3,15 +3,23 @@
 import { useState } from "react";
 import { IMAGES, LOGO_CROP, WORDMARK } from "@/data/site";
 
+/** Shave a hair off the crop so sub-pixel rounding never reveals the line below it. */
+const CROP = LOGO_CROP - 0.006;
+
 /**
  * Official logo, cropped to the top LOGO_CROP of the artwork so the typo'd phone
  * line baked into the bottom of the image never shows. The verified number is
- * rendered as HTML wherever the logo appears. Falls back to a text wordmark if
- * the image fails to load.
+ * rendered as HTML wherever the logo appears.
+ *
+ * The crop is computed from the image's real (natural) size once it loads, because
+ * the CDN may return different proportions than the URL's w/h hints. The box is
+ * sized by height (CSS), so its width follows the cropped aspect ratio.
+ * Falls back to a text wordmark if the image fails to load.
  */
 export function Logo({ className = "" }: { className?: string }) {
   const [failed, setFailed] = useState(false);
-  const { src, width, height, alt } = IMAGES.logo;
+  const [ratio, setRatio] = useState<number | null>(null);
+  const { src, alt } = IMAGES.logo;
 
   if (failed) {
     return (
@@ -24,10 +32,23 @@ export function Logo({ className = "" }: { className?: string }) {
 
   return (
     <span
-      className={`logo-crop ${className}`}
-      style={{ aspectRatio: `${width} / ${Math.round(height * LOGO_CROP)}` }}
+      className={`logo-crop ${ratio ? "is-ready" : ""} ${className}`}
+      style={ratio ? { aspectRatio: String(ratio) } : undefined}
     >
-      <img src={src} alt={alt} width={width} height={height} onError={() => setFailed(true)} decoding="async" />
+      <img
+        src={src}
+        alt={alt}
+        decoding="async"
+        ref={(img) => {
+          // Cached images can finish loading before React attaches onLoad.
+          if (img?.complete && img.naturalWidth && !ratio) setRatio(img.naturalWidth / (img.naturalHeight * CROP));
+        }}
+        onLoad={(e) => {
+          const img = e.currentTarget;
+          if (img.naturalWidth) setRatio(img.naturalWidth / (img.naturalHeight * CROP));
+        }}
+        onError={() => setFailed(true)}
+      />
     </span>
   );
 }

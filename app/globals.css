@@ -408,7 +408,7 @@ a {
 }
 
 .wordmark-logo {
-  width: clamp(118px, 17vw, 168px);
+  height: 68px;
   flex: none;
 }
 
@@ -438,17 +438,27 @@ a {
   letter-spacing: 0.04em;
 }
 
-/* Logo image cropped to its top portion (hides the typo'd phone line). */
+/* Logo image cropped to its top portion (hides the typo'd phone line).
+   Height comes from the placement (.wordmark-logo / .footer-logo); the width
+   follows the aspect ratio Logo.tsx measures from the real image. */
 .logo-crop {
   display: block;
   overflow: hidden;
   background: #fff;
+  aspect-ratio: 2.2;
+  max-width: 100%;
 }
 
 .logo-crop img {
   display: block;
   width: 100%;
   height: auto;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.logo-crop.is-ready img {
+  opacity: 1;
 }
 
 .logo-fallback {
@@ -2428,12 +2438,15 @@ a {
 }
 
 .footer-logo {
-  display: block;
-  width: 170px;
+  display: inline-block;
   margin-bottom: 1rem;
   padding: 8px;
   border-radius: var(--radius-sm);
   background: #fff;
+}
+
+.footer-logo .logo-crop {
+  height: 96px;
 }
 
 .site-footer a {
@@ -2663,6 +2676,10 @@ a {
 
   .wordmark {
     gap: 0.6rem;
+  }
+
+  .wordmark-logo {
+    height: 52px;
   }
 
   .btn-lg {
