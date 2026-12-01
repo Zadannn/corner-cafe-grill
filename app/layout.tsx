@@ -4,7 +4,7 @@ import { MobileActionBar } from "@/components/MobileActionBar";
 import { OrderDrawer } from "@/components/OrderDrawer";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { AGENCY_NAME, CONCEPT_MODE, IMAGES, RESTAURANT_NAME, restaurantJsonLd, SITE_URL } from "@/data/site";
+import { CONCEPT_DISCLAIMER, CONCEPT_MODE, IMAGES, RESTAURANT_NAME, restaurantJsonLd, SITE_URL } from "@/data/site";
 import "./globals.css";
 
 const inter = localFont({
@@ -64,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         {CONCEPT_MODE ? (
           <p className="concept-banner" role="note">
-            Concept preview by {AGENCY_NAME}. Not yet the official {RESTAURANT_NAME} website.
+            {CONCEPT_DISCLAIMER}
           </p>
         ) : null}
         <SiteHeader />
