@@ -144,55 +144,9 @@ export const AMENITIES = [
   "Cards & tap-to-pay",
 ] as const;
 
-/**
- * Photos from the restaurant's own website and ordering pages. Hot-linked; download
- * them into /public/images before launch and switch these to local paths.
- * Photos need the owner's OK before going public.
- */
-export const IMAGES = {
-  /** Official logo. The bottom line of the artwork has a phone typo ("873 - 3779"),
-   *  so the Logo component crops to the top LOGO_CROP of the image's real height
-   *  (measured on load; the CDN's proportions may differ from the URL's w/h hints). */
-  logo: {
-    src: "https://static.wixstatic.com/media/2c8013_dc28c7144ff64c8db142093698a7094f~mv2.jpg/v1/fit/w_2500,h_1330,al_c/2c8013_dc28c7144ff64c8db142093698a7094f~mv2.jpg",
-    width: 2500,
-    height: 1330,
-    alt: "Corner Cafe & Grill",
-  },
-  storefront: {
-    src: "https://static.wixstatic.com/media/2c8013_6f170b07759c4db7ac5ef16c716f1b28~mv2.jpg/v1/fill/w_1960,h_1262,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/2c8013_6f170b07759c4db7ac5ef16c716f1b28~mv2.jpg",
-    width: 1960,
-    height: 1262,
-    alt: "The Corner Cafe & Grill storefront and deli sign on Amwell Road in Somerset, NJ.",
-  },
-  interior: {
-    src: "https://static.wixstatic.com/media/2c8013_b56bac4bde6943a890cf99adb9cab7e2~mv2.jpg/v1/fill/w_2254,h_1768,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/2c8013_b56bac4bde6943a890cf99adb9cab7e2~mv2.jpg",
-    width: 2254,
-    height: 1768,
-    alt: "Inside the Corner Cafe & Grill dining room, with checkered tablecloths and sage walls.",
-  },
-  menuBoard: {
-    src: "https://static.wixstatic.com/media/2c8013_b011897dae794d558bd7e47e5b005439f003.jpg/v1/fit/w_976,h_549,q_90,enc_avif,quality_auto/2c8013_b011897dae794d558bd7e47e5b005439f003.jpg",
-    width: 976,
-    height: 549,
-    alt: "The original Corner Cafe & Grill specialty sandwiches menu board.",
-  },
-  food: {
-    src: "https://menuimages.chownowcdn.com/image-resizing?image=02926b7f-0805-4ad0-b46f-f80c91079072.jpg&left=0&top=43&right=0&bottom=13&width=800&quality=85&fit=contain&format=webp",
-    width: 800,
-    height: 600,
-    alt: "A Corner Cafe & Grill sandwich, fresh off the grill.",
-  },
-  catering: {
-    src: "https://static.wixstatic.com/media/2c8013_b86c814e807d44b9bc2e703352639b23~mv2.jpg/v1/fit/w_976,h_549,q_90,enc_avif,quality_auto/2c8013_b86c814e807d44b9bc2e703352639b23~mv2.jpg",
-    width: 976,
-    height: 549,
-    alt: "A Corner Cafe & Grill catering spread of sandwich platters.",
-  },
-} as const;
-
-/** Fraction of the logo height to show (hides the typo'd phone line at the bottom). */
-export const LOGO_CROP = 0.72;
+/** Social-share / structured-data image (absolute). Photos live in data/photos.ts. */
+export const SHARE_IMAGE = `${SITE_URL}/images/corner-cafe/storefront-1200.webp`;
+export const LOGO_IMAGE = `${SITE_URL}/images/corner-cafe/logo-mark-288.webp`;
 
 export const nav = [
   { href: "/", label: "Home" },
@@ -214,8 +168,8 @@ export const restaurantJsonLd = {
   description:
     "Family-owned breakfast and lunch deli in Somerset, NJ, with specialty sandwiches named after Franklin Township roads and neighborhoods.",
   url: SITE_URL,
-  image: IMAGES.storefront.src,
-  logo: IMAGES.logo.src,
+  image: SHARE_IMAGE,
+  logo: LOGO_IMAGE,
   telephone: PHONE_E164,
   priceRange: "$",
   servesCuisine: ["Breakfast", "Deli", "Sandwiches", "American"],

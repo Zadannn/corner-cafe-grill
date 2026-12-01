@@ -43,7 +43,13 @@ export const counter = {
       note: "Taylor pork roll, bacon, sausage or ham. On a kaiser roll, the Jersey way.",
     },
     { categoryId: "subs", item: "Italian Sub", note: "Half or whole, plain or with THE WORKS. Eighteen ways to build one." },
-    { categoryId: "triple-deckers", item: "Sloppy Joe Triple Decker", note: "The North Jersey deli classic, stacked three high." },
+    // Was Triple Deckers / Sloppy Joe; no real photo of a triple decker exists, so this card
+    // features the Carnegie, which the kit's corned-beef-on-rye photo actually shows.
+    {
+      categoryId: "delicious-sandwiches",
+      item: "Carnegie",
+      note: "Hot corned beef, Russian dressing, coleslaw and melted Swiss on rye. A deli classic.",
+    },
   ],
 };
 

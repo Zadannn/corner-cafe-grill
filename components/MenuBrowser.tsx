@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { formatPrice, type MenuCategory } from "@/data/menu";
 import { ORDER } from "@/data/site";
 import { StreetSign } from "@/components/StreetSign";
+import { Photo } from "@/components/Photo";
+import { menuPhotos, photo } from "@/data/photos";
 
 import { menuSearchPlaceholder, menuVariants as VARIANT } from "@/data/home";
 
@@ -133,6 +135,18 @@ export function MenuBrowser({ categories }: { categories: MenuCategory[] }) {
                   Order {category.short}
                 </a>
               </header>
+              {!needle && menuPhotos[category.id]?.length ? (
+                <ul className="menu-photos" aria-label={`Photos: ${category.name}`}>
+                  {menuPhotos[category.id]!.map((key) => (
+                    <li key={key}>
+                      <figure>
+                        <Photo name={key} sizes="(max-width: 699px) 62vw, (max-width: 1023px) 30vw, 240px" />
+                        <figcaption>{photo(key).caption}</figcaption>
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               <ul className="board">
                 {category.items.map((item) => {
                   const price = formatPrice(item);

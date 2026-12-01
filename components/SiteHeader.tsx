@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { OpenStatus } from "@/components/OpenStatus";
 import { OrderButton } from "@/components/OrderButton";
-import { Logo } from "@/components/Logo";
-import { nav, PHONE_DISPLAY, PHONE_TEL, RESTAURANT_NAME, SOCIAL, TAGLINE } from "@/data/site";
+import { LogoMark } from "@/components/Logo";
+import { nav, PHONE_DISPLAY, PHONE_TEL, RESTAURANT_NAME, SOCIAL, TAGLINE, WORDMARK } from "@/data/site";
 
 function current(pathname: string, href: string) {
   const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
@@ -46,11 +46,15 @@ export function SiteHeader() {
       </div>
       <div className="wrap header-bar">
         <Link href="/" className="wordmark" aria-label={`${RESTAURANT_NAME} home`}>
-          <Logo className="wordmark-logo" />
+          <LogoMark />
           <span className="wordmark-text">
-            <span className="sr-only">{RESTAURANT_NAME}. </span>
-            <span className="wordmark-tag">{TAGLINE}</span>
-            <span className="wordmark-phone">{PHONE_DISPLAY}</span>
+            <span className="wordmark-name">
+              {WORDMARK.main} <em>{WORDMARK.script}</em>
+            </span>
+            <span className="wordmark-tag">
+              <span className="wordmark-tag-text">{TAGLINE} · </span>
+              {PHONE_DISPLAY}
+            </span>
           </span>
         </Link>
         <nav className="desktop-nav" aria-label="Primary">

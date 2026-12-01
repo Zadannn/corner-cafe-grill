@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { HoursTable } from "@/components/HoursTable";
 import { OpenStatus } from "@/components/OpenStatus";
 import { PageHeader } from "@/components/PageHeader";
+import { Photo } from "@/components/Photo";
+import { SLOTS } from "@/data/photos";
 import {
   ADDRESS,
   ADDRESS_LINES,
   AMENITIES,
   EMAIL,
   HOURS_NOTE,
-  IMAGES,
   MAPS_DIRECTIONS,
   MAPS_EMBED,
   PHONE_DISPLAY,
@@ -58,13 +59,7 @@ export default function VisitPage() {
             <HoursTable />
             <p className="fine-print">{HOURS_NOTE}</p>
             <figure className="framed-photo visit-photo">
-              <img
-                src={IMAGES.storefront.src}
-                alt={IMAGES.storefront.alt}
-                width={IMAGES.storefront.width}
-                height={IMAGES.storefront.height}
-                loading="lazy"
-              />
+              <Photo name={SLOTS.visit} mobile={SLOTS.visitMobile} sizes="(max-width: 1023px) 92vw, 560px" />
               <figcaption>Look for the green DELI sign.</figcaption>
             </figure>
             <h2 className="h3">Good to know</h2>

@@ -4,7 +4,9 @@ import { Reveal } from "@/components/Reveal";
 import { StreetSign } from "@/components/StreetSign";
 import { streetSeries } from "@/data/home";
 import { menu } from "@/data/menu";
-import { ACCOLADE, COMMUNITY, IMAGES, RESTAURANT_NAME } from "@/data/site";
+import { Photo } from "@/components/Photo";
+import { SLOTS } from "@/data/photos";
+import { ACCOLADE, COMMUNITY, RESTAURANT_NAME } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Our Story",
@@ -47,23 +49,11 @@ export default function StoryPage() {
           </div>
           <div className="photo-stack">
             <figure className="framed-photo">
-              <img
-                src={IMAGES.interior.src}
-                alt={IMAGES.interior.alt}
-                width={IMAGES.interior.width}
-                height={IMAGES.interior.height}
-                loading="lazy"
-              />
+              <Photo name={SLOTS.storyRoom} sizes="(max-width: 1023px) 92vw, 560px" />
               <figcaption>Our dining room on Amwell Road.</figcaption>
             </figure>
             <figure className="framed-photo is-board">
-              <img
-                src={IMAGES.menuBoard.src}
-                alt={IMAGES.menuBoard.alt}
-                width={IMAGES.menuBoard.width}
-                height={IMAGES.menuBoard.height}
-                loading="lazy"
-              />
+              <Photo name={SLOTS.storyBoard} sizes="(max-width: 1023px) 92vw, 560px" />
               <figcaption>Where it started: the original specialty sandwich board.</figcaption>
             </figure>
           </div>

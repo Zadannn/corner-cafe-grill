@@ -407,83 +407,58 @@ a {
   min-width: 0;
 }
 
-.wordmark-logo {
-  height: 68px;
+/* Header mark (cup + spatula & fork) with the name as live text beside it. */
+.logo-mark {
+  display: block;
   flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.logo-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .wordmark-text {
   display: grid;
   gap: 0.1rem;
-  padding-left: 0.8rem;
-  border-left: 2px solid var(--line);
   min-width: 0;
+}
+
+.wordmark-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  line-height: 1;
+  padding-bottom: 0.3rem; /* room for the script's descenders */
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.wordmark-name em {
+  font-family: var(--font-hand);
+  font-style: normal;
+  font-weight: 400;
+  text-transform: none;
+  font-size: 0.85em;
+  color: var(--accent);
 }
 
 .wordmark-tag {
   color: var(--muted);
   font-family: var(--font-sign);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   line-height: 1.25;
-}
-
-.wordmark-phone {
   white-space: nowrap;
-  font-family: var(--font-sign);
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: 0.04em;
-}
-
-/* Logo image cropped to its top portion (hides the typo'd phone line).
-   Height comes from the placement (.wordmark-logo / .footer-logo); the width
-   follows the aspect ratio Logo.tsx measures from the real image. */
-.logo-crop {
-  display: block;
-  overflow: hidden;
-  background: #fff;
-  aspect-ratio: 2.2;
-  max-width: 100%;
-}
-
-.logo-crop img {
-  display: block;
-  width: 100%;
-  height: auto;
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-
-.logo-crop.is-ready img {
-  opacity: 1;
-}
-
-.logo-fallback {
-  display: block;
-  white-space: nowrap;
-}
-
-.logo-fallback.wordmark-logo {
-  width: auto;
-}
-
-.logo-fallback strong {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.6rem;
-  text-transform: uppercase;
-  line-height: 1;
-}
-
-.logo-fallback em {
-  margin-left: 0.3rem;
-  font-family: var(--font-hand);
-  font-style: normal;
-  font-size: 1.3rem;
-  color: var(--accent);
 }
 
 .desktop-nav {
@@ -728,16 +703,21 @@ a {
 .hero-photo {
   position: relative;
   margin: 0 0.5rem 1.5rem;
-  padding: 12px 12px 14px;
-  background: var(--paper);
-  box-shadow: var(--shadow-lift);
   transform: rotate(1.5deg);
 }
 
+/* 4:3 matches the source, so nothing is cropped by accident; the timber frame
+   ties the one homepage photo to the chalkboard cards. */
 .hero-photo img {
+  display: block;
   width: 100%;
-  aspect-ratio: 1960 / 1262;
+  height: auto;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: 50% 60%;
+  border: 6px solid #5c4a3e;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lift);
   background: var(--sand);
 }
 
@@ -1006,7 +986,7 @@ a {
 .section-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 1rem 2rem;
   margin-bottom: 2rem;
@@ -1032,10 +1012,18 @@ a {
 }
 
 .framed-photo img {
+  display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: auto;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   background: var(--sand);
+}
+
+/* The square pinwheel platter: 3:2 keeps almost the whole tray. */
+.framed-photo.is-catering img {
+  aspect-ratio: 3 / 2;
+  object-position: 50% 55%;
 }
 
 .framed-photo figcaption {
@@ -1050,7 +1038,9 @@ a {
   transform: rotate(1.2deg);
 }
 
+/* 16:9 board in a 16:9 frame: no letterbox bars. */
 .framed-photo.is-board img {
+  aspect-ratio: 16 / 9;
   object-fit: contain;
   background: var(--ink);
 }
@@ -1069,6 +1059,36 @@ a {
   transform: rotate(-0.6deg);
 }
 
+/* Phones get the portrait shot of the lot and DELI sign. */
+@media (max-width: 699px) {
+  .visit-photo img {
+    aspect-ratio: 3 / 4;
+    object-position: 50% 30%;
+  }
+}
+
+/* Wide photo band under the street signs. */
+.street-photo {
+  margin: 2.6rem 0 0;
+}
+
+.street-photo img {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 35vw, 420px);
+  object-fit: cover;
+  object-position: 50% 55%;
+  border: 6px solid #5c4a3e;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lift);
+}
+
+.street-photo figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--font-hand);
+  color: var(--muted);
+}
+
 /* ---------- At the counter: chalkboard cards ---------- */
 .counter-grid {
   display: grid;
@@ -1076,6 +1096,8 @@ a {
 }
 
 .board-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
@@ -1093,6 +1115,38 @@ a {
 .board-card:hover {
   transform: translateY(-5px) rotate(-0.6deg);
   box-shadow: var(--shadow-lift);
+}
+
+/* Photo band bleeding through the card padding: a banner, not a tile. */
+.board-card-photo {
+  position: relative;
+  display: block;
+  margin: -1.5rem -1.5rem 0.5rem;
+  height: 150px;
+  overflow: hidden;
+}
+
+.board-card-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  filter: saturate(0.95) contrast(1.02);
+  transition: transform 0.5s var(--ease);
+}
+
+.board-card:hover .board-card-photo img {
+  transform: scale(1.04);
+}
+
+/* chalkboard vignette into the card */
+.board-card-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgb(20 20 20 / 55%));
+  pointer-events: none;
 }
 
 .board-card-cat {
@@ -1779,6 +1833,91 @@ a {
 .menu-section {
   padding-top: 2.6rem;
   scroll-margin-top: calc(var(--header-h) + 8.5rem);
+  /* ~6,500px page: let the browser skip off-screen sections */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+/* Section photo strip: real dishes at card size, never full-bleed. Framed in
+   white so they stay bright against the #1e1e1e boards. */
+.menu-photos {
+  list-style: none;
+  margin: 0;
+  padding: 1rem 0 0.4rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+}
+
+.menu-photos figure {
+  margin: 0;
+  padding: 6px 6px 0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgb(20 20 20 / 10%), 0 12px 24px -14px rgb(20 20 20 / 45%);
+  transition: transform 0.25s var(--ease);
+}
+
+.menu-photos li:nth-child(odd) figure {
+  transform: rotate(-0.6deg);
+}
+
+.menu-photos li:nth-child(even) figure {
+  transform: rotate(0.6deg);
+}
+
+.menu-photos figure:hover {
+  transform: translateY(-3px) rotate(0deg);
+}
+
+.menu-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.menu-photos figcaption {
+  padding: 0.45rem 0.2rem 0.55rem;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.menu-section[data-variant] .menu-photos {
+  padding: 1.1rem 1.3rem 0.4rem;
+  background: var(--board);
+}
+
+/* single photo: keep it card-sized */
+.menu-photos:has(li:only-child) {
+  grid-auto-columns: minmax(0, 280px);
+}
+
+@media (max-width: 699px) {
+  .menu-photos {
+    grid-auto-columns: 62%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 0.8rem;
+  }
+
+  .menu-photos::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu-photos li {
+    scroll-snap-align: start;
+  }
+
+  .menu-photos:has(li:only-child) {
+    grid-auto-columns: 70%;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2073,7 +2212,7 @@ a {
 .order-drawer-head {
   display: flex;
   justify-content: space-between;
-  align-items: start;
+  align-items: flex-start;
   gap: 1rem;
   margin-bottom: 1.4rem;
 }
@@ -2200,6 +2339,7 @@ a {
 .choice {
   position: relative;
   display: grid;
+  align-content: start;
   gap: 0.2rem;
   padding: 1rem 1rem 1rem 3rem;
   border: 2px solid var(--line);
@@ -2226,6 +2366,26 @@ a {
   border-color: var(--accent);
   background: var(--gold-soft);
   box-shadow: 4px 4px 0 var(--accent);
+}
+
+/* Package cards with a real photo get a band on top; the checkbox moves below it. */
+.choice-photo {
+  display: block;
+  margin: -1rem -1rem 0.5rem -3rem;
+  height: 120px;
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+}
+
+.choice-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.choice.has-photo input {
+  top: calc(120px + 0.6rem);
 }
 
 .choice-name {
@@ -2437,16 +2597,17 @@ a {
   background-size: 8px 8px;
 }
 
+/* White-on-transparent logo with the corrected phone line, straight on the dark footer. */
 .footer-logo {
-  display: inline-block;
+  display: block;
+  width: 134px;
   margin-bottom: 1rem;
-  padding: 8px;
-  border-radius: var(--radius-sm);
-  background: #fff;
 }
 
-.footer-logo .logo-crop {
-  height: 96px;
+.footer-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .site-footer a {
@@ -2654,31 +2815,16 @@ a {
     display: none;
   }
 
-  .wordmark-tag {
+  .wordmark-tag-text {
     display: none;
-  }
-
-  .wordmark-text {
-    padding-left: 0.6rem;
-  }
-
-  .wordmark-phone {
-    font-size: 0.95rem;
-  }
-
-  .logo-fallback strong {
-    font-size: 1.15rem;
-  }
-
-  .logo-fallback em {
-    font-size: 0.95rem;
   }
 
   .wordmark {
     gap: 0.6rem;
   }
 
-  .wordmark-logo {
+  .logo-mark {
+    width: 52px;
     height: 52px;
   }
 

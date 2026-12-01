@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { HoursTable } from "@/components/HoursTable";
-import { Logo } from "@/components/Logo";
+import { FooterLogo } from "@/components/Logo";
 import { OrderButton } from "@/components/OrderButton";
 import {
   ADDRESS_LINES,
@@ -22,9 +22,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div>
-          <span className="footer-logo">
-            <Logo />
-          </span>
+          <FooterLogo />
           <p className="footer-name">{RESTAURANT_NAME}</p>
           <p>{FOOTER_BLURB}</p>
           <p>

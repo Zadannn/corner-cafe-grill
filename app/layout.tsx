@@ -4,7 +4,7 @@ import { MobileActionBar } from "@/components/MobileActionBar";
 import { OrderDrawer } from "@/components/OrderDrawer";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { CONCEPT_DISCLAIMER, CONCEPT_MODE, IMAGES, RESTAURANT_NAME, restaurantJsonLd, SITE_URL } from "@/data/site";
+import { CONCEPT_DISCLAIMER, CONCEPT_MODE, RESTAURANT_NAME, restaurantJsonLd, SITE_URL } from "@/data/site";
 import "./globals.css";
 
 const inter = localFont({
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   robots: CONCEPT_MODE ? { index: false, follow: false } : { index: true, follow: true },
   icons: { icon: "/favicon.svg" },
   alternates: { canonical: "/" },
-  openGraph: { title, description, type: "website", locale: "en_US", siteName: RESTAURANT_NAME, images: [IMAGES.storefront.src] },
+  openGraph: { title, description, type: "website", locale: "en_US", siteName: RESTAURANT_NAME, images: ["/images/corner-cafe/storefront-1200.webp"] },
 };
 
 export const viewport: Viewport = { themeColor: "#141414" };

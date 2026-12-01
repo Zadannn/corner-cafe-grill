@@ -1,54 +1,24 @@
-"use client";
-
-import { useState } from "react";
-import { IMAGES, LOGO_CROP, WORDMARK } from "@/data/site";
-
-/** Shave a hair off the crop so sub-pixel rounding never reveals the line below it. */
-const CROP = LOGO_CROP - 0.006;
+import { Photo } from "@/components/Photo";
+import { SLOTS } from "@/data/photos";
 
 /**
- * Official logo, cropped to the top LOGO_CROP of the artwork so the typo'd phone
- * line baked into the bottom of the image never shows. The verified number is
- * rendered as HTML wherever the logo appears.
- *
- * The crop is computed from the image's real (natural) size once it loads, because
- * the CDN may return different proportions than the URL's w/h hints. The box is
- * sized by height (CSS), so its width follows the cropped aspect ratio.
- * Falls back to a text wordmark if the image fails to load.
+ * Header mark: the cup + crossed spatula & fork, from corner-cafe-grill-mark.jpg
+ * (no address or phone in the art). Decorative; the name is live text beside it.
+ * The original logo file printed the wrong phone number and is never used.
  */
-export function Logo({ className = "" }: { className?: string }) {
-  const [failed, setFailed] = useState(false);
-  const [ratio, setRatio] = useState<number | null>(null);
-  const { src, alt } = IMAGES.logo;
-
-  if (failed) {
-    return (
-      <span className={`logo-fallback ${className}`}>
-        <strong>{WORDMARK.main}</strong>
-        {WORDMARK.script ? <em>{WORDMARK.script}</em> : null}
-      </span>
-    );
-  }
-
+export function LogoMark({ className = "" }: { className?: string }) {
   return (
-    <span
-      className={`logo-crop ${ratio ? "is-ready" : ""} ${className}`}
-      style={ratio ? { aspectRatio: String(ratio) } : undefined}
-    >
-      <img
-        src={src}
-        alt={alt}
-        decoding="async"
-        ref={(img) => {
-          // Cached images can finish loading before React attaches onLoad.
-          if (img?.complete && img.naturalWidth && !ratio) setRatio(img.naturalWidth / (img.naturalHeight * CROP));
-        }}
-        onLoad={(e) => {
-          const img = e.currentTarget;
-          if (img.naturalWidth) setRatio(img.naturalWidth / (img.naturalHeight * CROP));
-        }}
-        onError={() => setFailed(true)}
-      />
+    <span className={`logo-mark ${className}`}>
+      <Photo name={SLOTS.logoMark} sizes="72px" priority />
+    </span>
+  );
+}
+
+/** Footer logo: white-on-transparent version with the corrected (732) 873-3799. */
+export function FooterLogo() {
+  return (
+    <span className="footer-logo">
+      <Photo name={SLOTS.logoFooter} sizes="134px" />
     </span>
   );
 }

@@ -3,6 +3,7 @@ import { HeartLine } from "@/components/HeartLine";
 import { HoursTable } from "@/components/HoursTable";
 import { Marquee } from "@/components/Marquee";
 import { OpenStatus } from "@/components/OpenStatus";
+import { Photo } from "@/components/Photo";
 import { OrderButton } from "@/components/OrderButton";
 import { RatingStrip } from "@/components/RatingStrip";
 import { Reveal } from "@/components/Reveal";
@@ -11,9 +12,9 @@ import { StreetSign } from "@/components/StreetSign";
 import { cateringAddOns, cateringPackages } from "@/data/catering";
 import { cateringTeaser, counter, hero, stamp, streetSeries, ticker, visit, warningSeries } from "@/data/home";
 import { formatPrice, menu, menuItemCount } from "@/data/menu";
+import { counterPhotos, photo, SLOTS } from "@/data/photos";
 import {
   ADDRESS_LINES,
-  IMAGES,
   MAPS_DIRECTIONS,
   MAPS_EMBED,
   PHONE_DISPLAY,
@@ -106,13 +107,7 @@ export default function HomePage() {
           <figure className="hero-photo stagger" style={{ ["--i" as string]: 2 }}>
             <span className="tape tape-left" aria-hidden="true" />
             <span className="tape tape-right" aria-hidden="true" />
-            <img
-              src={IMAGES.storefront.src}
-              alt={IMAGES.storefront.alt}
-              width={IMAGES.storefront.width}
-              height={IMAGES.storefront.height}
-              fetchPriority="high"
-            />
+            <Photo name={SLOTS.hero} sizes="(max-width: 1023px) 92vw, 520px" priority />
             {stamp ? <Stamp className="hero-stamp" center={stamp.center} ring={stamp.ring} /> : null}
           </figure>
         </div>
@@ -145,6 +140,11 @@ export default function HomePage() {
                 const dish = item(c.categoryId, c.item);
                 return (
                   <Link key={c.categoryId} href={`/menu/#${c.categoryId}`} className="board-card">
+                    {counterPhotos[c.categoryId] ? (
+                      <span className="board-card-photo">
+                        <Photo name={counterPhotos[c.categoryId]!} sizes="(max-width: 767px) 92vw, 400px" />
+                      </span>
+                    ) : null}
                     <span className="board-card-cat">{category.name}</span>
                     <span className="board-card-line">
                       <strong>{dish.name}</strong>
@@ -189,6 +189,10 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
+              <figure className="street-photo">
+                <Photo name={SLOTS.streetStrip} sizes="(max-width: 1240px) 92vw, 1200px" />
+                <figcaption>{photo(SLOTS.streetStrip).caption}, on the checkered tablecloth.</figcaption>
+              </figure>
             </div>
           </section>
         </Reveal>

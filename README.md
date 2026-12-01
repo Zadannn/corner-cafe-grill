@@ -16,6 +16,8 @@ npm run build    # static files in out/
 | Business facts, hours, links, ratings, photos, `CONCEPT_MODE` | `data/site.ts` |
 | Menu (12 categories, 131 items, verified prices only) | `data/menu.ts` |
 | Home page copy, featured dishes, signature sections | `data/home.ts` |
+| Which photo goes where, alt text and captions | `data/photos.ts` |
+| Generated image sizes (do not edit) | `data/photo-files.ts` |
 | Catering estimator packages and per-person ranges | `data/catering.ts` |
 | Colours, radius, fonts (design tokens) | top of `app/globals.css` |
 
@@ -28,6 +30,21 @@ Taken from Corner Cafe & Grill's own logo, dark menu boards, green DELI sign, sa
 - **Menu:** a digital take on their dark menu boards. Dark sticky search and tab bar, dark category header bars, and full dark-board treatment for the Local Somerset Series (green street signs) and the Heart Attack Grill.
 - **Deli details:** thin black-and-white checker trim under the header, under the menu bar, around the Heart Attack Grill and above the footer.
 - **Logo:** `components/Logo.tsx` shows the official logo cropped to its top 72% (`LOGO_CROP`), because the artwork's bottom line has a phone typo ("873 - 3779"). The verified (732) 873-3799 is always rendered as HTML beside it. If the image fails to load, a text wordmark is shown instead.
+
+## Photos
+
+All photos are the restaurant's own (Wix library, Google Business Profile, Instagram, ChowNow), from the asset kit in Drive. To rebuild them, download the kit's original files into a folder and run:
+
+```bash
+node scripts/optimize-images.mjs <kit-folder>
+```
+
+That writes resized WebP files to `public/images/corner-cafe/` and regenerates `data/photo-files.ts`. Every `<img>` gets a `srcset`, width and height, and lazy loading below the fold.
+
+- The original logo file prints the wrong phone number (873 - 3779) and is never used. The header uses the mark only, with the name as live text; the footer uses the white logo with the corrected number.
+- Alt text describes what is actually in each frame. Several kit filenames don't match their contents, so keys in `data/photos.ts` are named after the food shown.
+- Not used: two images that look AI-generated or stock (`club-sandwich-cutting-board`, `patty-melt-cutting-board`), one dish that isn't on the menu (`chicken-salad-sandwich`, which shows crab-cake-style patties), a rolled cold-cut platter (`ham-and-turkey-sub`), meal-prep bowls (`catering-spread-overhead`), the catering price flyer and the alternate wrap platter.
+- Still missing (owner to shoot): Bakery & Sides, Local Somerset Series, Triple Deckers, Salads & Sides, and the Breakfast Platters, Party Subs and Salad Bowls catering trays.
 
 ## Features
 

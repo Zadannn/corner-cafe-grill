@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { CateringEstimator } from "@/components/CateringEstimator";
 import { PageHeader } from "@/components/PageHeader";
-import { IMAGES, ORDER, PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
+import { Photo } from "@/components/Photo";
+import { SLOTS } from "@/data/photos";
+import { ORDER, PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Corporate Catering",
@@ -32,8 +34,9 @@ export default function CateringPage() {
       </section>
       <section className="section">
         <div className="wrap split">
-          <figure className="framed-photo">
-            <img src={IMAGES.catering.src} alt={IMAGES.catering.alt} width={976} height={549} loading="lazy" />
+          <figure className="framed-photo is-catering">
+            <Photo name={SLOTS.cateringHero} sizes="(max-width: 1023px) 92vw, 560px" />
+            <figcaption>Pinwheel wraps, cut and arranged for an office order.</figcaption>
           </figure>
           <div>
             <p className="eyebrow">Good to know</p>

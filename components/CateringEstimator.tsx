@@ -9,6 +9,8 @@ import {
   ESTIMATE_DISCLAIMER,
   GUESTS,
 } from "@/data/catering";
+import { Photo } from "@/components/Photo";
+import { cateringPhotos } from "@/data/photos";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, RESTAURANT_NAME } from "@/data/site";
 
 const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -120,7 +122,15 @@ export function CateringEstimator() {
           </legend>
           <div className="choice-grid">
             {cateringPackages.map((p) => (
-              <label key={p.id} className={packages.includes(p.id) ? "choice is-on" : "choice"}>
+              <label
+                key={p.id}
+                className={`choice${packages.includes(p.id) ? " is-on" : ""}${cateringPhotos[p.id] ? " has-photo" : ""}`}
+              >
+                {cateringPhotos[p.id] ? (
+                  <span className="choice-photo">
+                    <Photo name={cateringPhotos[p.id]!} sizes="(max-width: 767px) 88vw, 300px" />
+                  </span>
+                ) : null}
                 <input type="checkbox" checked={packages.includes(p.id)} onChange={() => toggle(packages, setPackages, p.id)} />
                 <span className="choice-name">{p.name}</span>
                 <span className="choice-desc">{p.description}</span>
