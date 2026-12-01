@@ -5,6 +5,7 @@ import { OrderButton } from "@/components/OrderButton";
 import {
   ADDRESS_LINES,
   AGENCY_NAME,
+  CONCEPT_DISCLAIMER,
   CONCEPT_MODE,
   FOOTER_BLURB,
   MAPS_DIRECTIONS,
@@ -71,13 +72,15 @@ export function SiteFooter() {
       </div>
       <div className="wrap footer-base">
         <p>
-          © {year} {RESTAURANT_NAME}. All rights reserved.
+          {CONCEPT_MODE ? (
+            <>© {year} {AGENCY_NAME}.</>
+          ) : (
+            <>
+              © {year} {RESTAURANT_NAME}. All rights reserved.
+            </>
+          )}
         </p>
-        {CONCEPT_MODE ? (
-          <p>
-            Concept preview by {AGENCY_NAME}. Not yet the official {RESTAURANT_NAME} website.
-          </p>
-        ) : null}
+        {CONCEPT_MODE ? <p>{CONCEPT_DISCLAIMER}</p> : null}
       </div>
     </footer>
   );

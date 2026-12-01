@@ -10,13 +10,16 @@
 
 /**
  * CONCEPT_MODE = true while this is a pitch the owner has not approved:
- * shows a "concept preview" banner, sets noindex and blocks crawlers.
+ * shows the non-affiliation banner, sets noindex/nofollow, and blocks crawlers.
+ * next.config.mjs reads this flag for the X-Robots-Tag header.
  * Flip to false only once the owner signs off and the site goes on their domain.
  */
 export const CONCEPT_MODE = true;
-export const AGENCY_NAME = "Northstar";
+export const AGENCY_NAME = "Vastarrow";
 
 export const RESTAURANT_NAME = "Corner Cafe & Grill";
+/** Top banner and footer. Do not soften this into an affiliation or "official site" claim. */
+export const CONCEPT_DISCLAIMER = `Concept mock-up by ${AGENCY_NAME} — not affiliated with ${RESTAURANT_NAME}.`;
 export const SHORT_NAME = "Corner Cafe";
 /** Header logo: bold slab part + handwritten script part. */
 export const WORDMARK = { main: "Corner Cafe", script: "& Grill" };
