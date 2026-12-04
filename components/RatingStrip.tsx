@@ -1,8 +1,8 @@
-import { ACCOLADE, RATINGS } from "@/data/site";
+import { RATINGS } from "@/data/site";
 
 export function RatingStrip() {
   return (
-    <ul className="rating-strip" aria-label="Ratings and recognition">
+    <ul className="rating-strip" aria-label="Ratings">
       {RATINGS.map((r) => (
         <li key={r.source}>
           <a href={r.url} target="_blank" rel="noopener noreferrer">
@@ -17,14 +17,6 @@ export function RatingStrip() {
           </a>
         </li>
       ))}
-      <li className="is-accolade">
-        <a href={ACCOLADE.url} target="_blank" rel="noopener noreferrer">
-          <span className="rating-score">{ACCOLADE.badge}</span>
-          <span className="rating-meta">
-            <strong>{ACCOLADE.badgeLine1}</strong> {ACCOLADE.badgeLine2}
-          </span>
-        </a>
-      </li>
     </ul>
   );
 }

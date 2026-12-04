@@ -9,16 +9,13 @@ export const hero = {
   note: "Family-owned · made with love on Amwell Rd",
   /** Any "&" is drawn in the accent colour. */
   title: "Pork roll, egg & cheese.",
-  /** Small uppercase line under the title. */
-  kicker: "Ranked #12 in all of New Jersey.",
+  /** Small uppercase line under the title. Null hides it. */
+  kicker: null as string | null,
   lede: "Somerset's neighborhood breakfast & lunch deli. Hot off the griddle from 6:30, with sandwiches named after the Franklin Township streets we call home.",
 };
 
-/** Rubber stamp on the hero photo. Ring text repeats around the circle. */
-export const stamp: { center: string; ring: string } | null = {
-  center: "#12",
-  ring: "BEST PORK ROLL IN NEW JERSEY ★ ONLYINYOURSTATE ★ ",
-};
+/** Rubber stamp on the hero photo. Null hides it. */
+export const stamp: { center: string; ring: string } | null = null;
 
 /** Scrolling ticker under the hero. */
 export const ticker = [

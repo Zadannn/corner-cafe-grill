@@ -6,7 +6,7 @@ import { streetSeries } from "@/data/home";
 import { menu } from "@/data/menu";
 import { Photo } from "@/components/Photo";
 import { SLOTS } from "@/data/photos";
-import { ACCOLADE, COMMUNITY, RESTAURANT_NAME } from "@/data/site";
+import { COMMUNITY, RESTAURANT_NAME } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Our Story",
@@ -37,14 +37,6 @@ export default function StoryPage() {
               {streets.map((s) => (
                 <StreetSign key={s.name} name={s.name} small />
               ))}
-            </p>
-            <h2>Recognized for our pork roll</h2>
-            <p>
-              Our Taylor pork roll, egg &amp; cheese was ranked{" "}
-              <a className="text-link" href={ACCOLADE.url} target="_blank" rel="noopener noreferrer">
-                {ACCOLADE.title}
-              </a>{" "}
-              ({ACCOLADE.source}).
             </p>
           </div>
           <div className="photo-stack">

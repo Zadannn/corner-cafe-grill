@@ -86,7 +86,7 @@ export default function HomePage() {
             </p>
             <h1 className="hero-title stagger" style={{ ["--i" as string]: 1 }}>
               {withAmp(hero.title)}
-              <span className="hero-title-sub">{hero.kicker}</span>
+              {hero.kicker ? <span className="hero-title-sub">{hero.kicker}</span> : null}
             </h1>
             <p className="lede stagger" style={{ ["--i" as string]: 2 }}>
               {hero.lede}
