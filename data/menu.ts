@@ -43,8 +43,7 @@ export const menu: MenuCategory[] = [
       {
         "name": "Meat, Egg & Cheese",
         "description": "Taylor pork roll, bacon, sausage or grilled ham with fried egg & cheese.",
-        "price": 6,
-        "tag": "#12 Pork Roll in NJ"
+        "price": 6
       },
       {
         "name": "Breakfast Tortilla",
@@ -350,8 +349,7 @@ export const menu: MenuCategory[] = [
       {
         "name": "Corner Sandwich",
         "description": "Sliced chicken breast, bacon, melted cheddar, lettuce, tomato and herb mayo on an Italian roll.",
-        "price": 10.0,
-        "tag": "Best thing on the menu"
+        "price": 10.0
       },
       {
         "name": "Meltdown",

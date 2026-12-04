@@ -99,16 +99,6 @@ export const RATINGS = [
   { source: "ezCater", score: "5.0", detail: "Catering", url: ORDER.catering.url },
 ] as const;
 
-export const ACCOLADE = {
-  title: "#12 Best Pork Roll Sandwich in New Jersey",
-  source: "OnlyInYourState, via Bridgewater Patch",
-  url: "https://patch.com/new-jersey/bridgewater/bridgewater-deli-serves-one-best-pork-roll-sandwiches-0",
-  /** Short form for the rating strip: big label + two-line text. */
-  badge: "#12",
-  badgeLine1: "Best Pork Roll",
-  badgeLine2: "in New Jersey",
-};
-
 export const TESTIMONIAL = {
   quote:
     "Just had the best experience here with a super sweet kid named Chris when I ordered breakfast to go — the vibes were nice, the price was right and the food was delicious!",

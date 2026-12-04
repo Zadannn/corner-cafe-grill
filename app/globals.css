@@ -950,25 +950,6 @@ a {
   font-size: 0.92rem;
 }
 
-.rating-strip .is-accolade a {
-  background: var(--ink);
-  box-shadow: none;
-  color: #fff;
-}
-
-.rating-strip .is-accolade .rating-meta {
-  border-color: rgb(255 255 255 / 40%);
-}
-
-.rating-strip .is-accolade .rating-meta,
-.rating-strip .is-accolade .rating-meta strong {
-  color: #fff;
-}
-
-.rating-strip .is-accolade .rating-score {
-  color: var(--sage-light);
-}
-
 /* ---------- Sections ---------- */
 .section {
   padding: 4.5rem 0;
@@ -2866,7 +2847,7 @@ a {
 
 @media (min-width: 768px) {
   .rating-strip {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .counter-grid,
